@@ -10,7 +10,7 @@ The recovered baseline contains 61 entries, 24 true. It is not current productio
 
 ## Checklist API
 
-Endpoint: `/.netlify/functions/checklist`. Anonymous shared editing is intentional; there are no user accounts or separate personal checklists.
+Endpoint: `/.netlify/functions/mcu-checklist`. Anonymous shared editing is intentional; there are no user accounts or separate personal checklists.
 
 - `GET`: returns catalog metadata plus saved title and episode states.
 - `PUT`: accepts exactly `{ "id": "p2-05", "done": true }` and returns `{ "ok": true, "item": { "id": "p2-05", "done": true } }`.

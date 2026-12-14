@@ -5,6 +5,7 @@ A collection of small sites hosted on Netlify:
 | Route | Site | Data |
 |---|---|---|
 | `/` | Collection landing page with lazy iframe previews | Generated `sites.json` |
+| `/arcanearchive/` | Arcane Archive: League of Legends × Arcane watch chronicle | Catalog JSON + Netlify Blobs progress |
 | `/mcuarchive/` | MCU Archive: public, shared movie and episode checklist | Catalog JSON + Netlify Blobs progress |
 | `/textfix/` | TextFix: 82 browser-based text transformations | Optional device-local storage |
 
