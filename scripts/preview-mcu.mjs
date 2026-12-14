@@ -12,7 +12,7 @@ const handler = createChecklistHandler({catalog,initialProgress,getProgressStore
 const root=resolve("dist");
 http.createServer(async (req,res)=>{
   try {
-    if(req.url.startsWith("/.netlify/functions/checklist")) {
+    if(req.url.startsWith("/.netlify/functions/mcu-checklist")) {
       const chunks=[];for await(const chunk of req)chunks.push(chunk);
       const result=await handler(new Request("http://localhost:8888"+req.url,{method:req.method,headers:req.headers,...(req.method==="PUT"&&{body:Buffer.concat(chunks)})}));
       res.writeHead(result.status,Object.fromEntries(result.headers));res.end(await result.text());return;

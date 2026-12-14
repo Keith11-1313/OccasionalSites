@@ -9,7 +9,7 @@ import { createChecklistHandler } from "../netlify/lib/checklist.mjs";
 import catalog from "../mcuarchive/checklist.json" with { type: "json" };
 import initialProgress from "../netlify/data/initial-progress.json" with { type: "json" };
 
-const request = (body, method = body ? "PUT" : "GET") => new Request("https://example.test/.netlify/functions/checklist", {
+const request = (body, method = body ? "PUT" : "GET") => new Request("https://example.test/.netlify/functions/mcu-checklist", {
   method,
   ...(body && { body: JSON.stringify(body), headers: { "content-type": "application/json" } })
 });
