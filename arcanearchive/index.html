@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#010a13">
+  <link rel="icon" type="image/webp" href="arcane-logo.webp">
+  <title>Arcane Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --lol-bg: #010a13;
+      --lol-navy: #091428;
+      --lol-panel: #0a1428;
+      --lol-gold: #c8aa6e;
+      --lol-gold-bright: #f0e6d2;
+      --lol-gold-dim: #785a28;
+      --lol-gold-dark: #463714;
+      --lol-hex: #0ac8b9;
+      --lol-hex-deep: #0397ab;
+      --lol-hex-glow: #4df3e3;
+      --shimmer: #ff2e93;
+      --ink: #f0e6d2;
+      --muted: #a09b8c;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: radial-gradient(circle at 50% 0%, #091428 0%, #010a13 70%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button, a, input[type="checkbox"] { -webkit-tap-highlight-color: transparent; }
+
+    /* ---------- LoL Client Top Header ---------- */
+    .client-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(1, 10, 19, 0.94);
+      border-bottom: 1px solid var(--lol-gold-dim);
+      backdrop-filter: blur(12px);
+    }
+
+    .client-bar-inner {
+      width: min(1420px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .client-brand {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .client-brand img {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+
+    .client-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      margin-right: auto;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .client-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      min-height: 68px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 12px/1 "Cinzel", serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--lol-gold-bright); }
+
+    .tab-btn.is-active {
+      color: var(--lol-gold-bright);
+      background: linear-gradient(180deg, transparent 35%, rgba(200, 170, 110, 0.12) 100%);
+    }
+
+    .tab-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--lol-gold), transparent);
+    }
+
+    .client-right {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Circular Hextech Progress Ring */
+    .hex-ring {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hex-ring-svg {
+      width: 40px;
+      height: 40px;
+      transform: rotate(-90deg);
+    }
+
+    .hex-ring-track {
+      fill: none;
+      stroke: rgba(200, 170, 110, 0.2);
+      stroke-width: 3;
+    }
+
+    .hex-ring-fill {
+      fill: none;
+      stroke: var(--lol-hex-glow);
+      stroke-width: 3;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.3s ease;
+    }
+
+    .hex-ring-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .hex-ring-count {
+      font: 700 13px/1.1 "Cinzel", serif;
+      color: var(--lol-gold-bright);
+    }
+
+    .hex-ring-sub {
+      font: 600 10px/1.2 "JetBrains Mono", monospace;
+      color: var(--lol-hex);
+      letter-spacing: 0.06em;
+    }
+
+    .client-link {
+      color: var(--muted);
+      text-decoration: none;
+      font: 700 11px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border: 1px solid rgba(200, 170, 110, 0.25);
+    }
+
+    .client-link:hover { color: var(--lol-gold-bright); border-color: var(--lol-gold); }
+
+    /* ---------- Full-Bleed Cinematic Hero Stage ---------- */
+    .hero-stage {
+      position: relative;
+      min-height: 420px;
+      border-bottom: 1px solid var(--lol-gold-dim);
+      overflow: hidden;
+      background: var(--lol-bg);
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      opacity: 0.42;
+      filter: saturate(1.08);
+      transition: opacity 0.35s ease;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #010a13 12%, rgba(1, 10, 19, 0.82) 48%, rgba(1, 10, 19, 0.45) 100%),
+        linear-gradient(180deg, rgba(1, 10, 19, 0.45) 0%, transparent 30%, #010a13 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1420px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 46px 0 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--lol-hex-glow);
+      font: 700 11px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-logo {
+      display: block;
+      width: min(360px, 85%);
+      height: auto;
+      margin: 0;
+      filter: drop-shadow(0 6px 28px rgba(0, 0, 0, 0.85));
+    }
+
+    .hero-sub {
+      margin: 12px 0 24px;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .next-spotlight {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 18px;
+      background: rgba(9, 20, 40, 0.82);
+      border: 1px solid var(--lol-gold-dim);
+      border-left: 3px solid var(--lol-hex-glow);
+      backdrop-filter: blur(8px);
+    }
+
+    .next-spot-label {
+      font: 700 10px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.14em;
+      color: var(--lol-hex-glow);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .next-spot-title {
+      font-family: "Cinzel", serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--lol-gold-bright);
+    }
+
+    .next-spot-meta {
+      font: 600 11.5px/1.3 "JetBrains Mono", monospace;
+      color: var(--lol-gold);
+      margin-top: 2px;
+    }
+
+    .next-spot-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--lol-hex);
+      background: rgba(10, 200, 185, 0.14);
+      color: var(--lol-hex-glow);
+      font: 700 11px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .next-spot-btn:hover:not(:disabled) {
+      background: var(--lol-hex);
+      color: #010a13;
+    }
+
+    .next-spot-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .champ-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .champ-medallion {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--lol-gold);
+      background: var(--lol-bg);
+      overflow: hidden;
+      margin-left: -6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .champ-medallion:first-child { margin-left: 0; }
+    .champ-medallion img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .hero-poster-cutout {
+      aspect-ratio: 2 / 3;
+      border: 1px solid var(--lol-gold);
+      padding: 4px;
+      background: rgba(1, 10, 19, 0.85);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      transform: rotate(1.5deg);
+    }
+
+    .hero-poster-cutout img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- Main Shell & Champion Roster Bar ---------- */
+    .main-shell {
+      width: min(1420px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .roster-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(200, 170, 110, 0.18);
+    }
+
+    .roster-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .roster-label {
+      color: var(--lol-gold);
+      font: 700 10.5px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .champ-filter-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--lol-gold-dark);
+      background: var(--lol-navy);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .champ-filter-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(35%);
+      transition: filter 0.15s ease;
+    }
+
+    .champ-filter-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--lol-gold);
+    }
+
+    .champ-filter-btn:hover img,
+    .champ-filter-btn.is-active img {
+      filter: grayscale(0%);
+    }
+
+    .champ-filter-btn.is-active {
+      border-color: var(--lol-hex-glow);
+      box-shadow: 0 0 14px rgba(77, 243, 227, 0.5);
+      transform: scale(1.08);
+    }
+
+    .sync-status {
+      color: var(--muted);
+      font: 600 11px/1.3 "JetBrains Mono", monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .sync-status.is-error { color: var(--danger); }
+
+    /* ---------- Act Sections & 3-Panel Triptychs ---------- */
+    .act-section { margin-bottom: 48px; }
+    .act-section:last-child { margin-bottom: 0; }
+
+    .act-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(200, 170, 110, 0.22);
+    }
+
+    .act-heading h2 {
+      margin: 0;
+      font-family: "Cinzel", serif;
+      font-size: clamp(20px, 2.2vw, 25px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--lol-gold-bright);
+    }
+
+    .act-heading h2 span { color: var(--lol-gold); font-weight: 600; }
+
+    .act-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .act-count {
+      color: var(--lol-hex);
+      font: 700 11.5px/1 "JetBrains Mono", monospace;
+    }
+
+    .act-batch-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--lol-gold-dark);
+      background: rgba(200, 170, 110, 0.07);
+      color: var(--lol-gold);
+      font: 700 10.5px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .act-batch-btn:hover:not(:disabled) {
+      border-color: var(--lol-gold);
+      color: var(--lol-gold-bright);
+      background: rgba(200, 170, 110, 0.16);
+    }
+
+    .act-batch-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .triptych {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .chapter {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(10, 20, 40, 0.55) 0%, rgba(1, 10, 19, 0.85) 100%);
+      border: 1px solid rgba(120, 90, 40, 0.45);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .chapter:hover {
+      border-color: var(--lol-gold);
+      transform: translateY(-2px);
+    }
+
+    .chapter.done {
+      border-color: rgba(10, 200, 185, 0.55);
+    }
+
+    .chapter-still {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #04080f;
+    }
+
+    .chapter-still img.still-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.25s ease;
+    }
+
+    .chapter:hover .chapter-still img.still-photo { transform: scale(1.04); }
+    .chapter.done .chapter-still img.still-photo { filter: saturate(0.78) brightness(0.84); }
+
+    .chapter-still::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(1, 10, 19, 0.32) 0%, transparent 40%, rgba(1, 10, 19, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .chapter-champs {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      display: flex;
+    }
+
+    .chapter-champs .champ-medallion {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Hextech Diamond Rune Toggle */
+    .rune-toggle {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: rgba(1, 10, 19, 0.82);
+      border: 1.5px solid var(--lol-gold);
+      transform: rotate(45deg);
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .rune-toggle:hover:not(:disabled) {
+      border-color: var(--lol-hex-glow);
+      box-shadow: 0 0 12px rgba(77, 243, 227, 0.45);
+    }
+
+    .rune-toggle[aria-pressed="true"] {
+      background: var(--lol-hex);
+      border-color: var(--lol-hex-glow);
+      box-shadow: 0 0 16px rgba(77, 243, 227, 0.65);
+    }
+
+    .rune-toggle svg {
+      width: 14px;
+      height: 14px;
+      transform: rotate(-45deg);
+      opacity: 0;
+      stroke: #010a13;
+      stroke-width: 3;
+      fill: none;
+    }
+
+    .rune-toggle[aria-pressed="true"] svg { opacity: 1; }
+    .rune-toggle:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .chapter-still-footer {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 8px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 700 10.5px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.1em;
+      color: var(--lol-gold-bright);
+    }
+
+    .chapter-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: "Cinzel", serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--lol-gold-bright);
+    }
+
+    .chapter-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--lol-gold);
+    }
+
+    .chapter-note {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* ---------- Full-Width Docuseries Feature Panel ---------- */
+    .doc-panel {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.72) 0%, rgba(1, 10, 19, 0.92) 100%);
+      border: 1px solid var(--lol-gold-dim);
+      overflow: hidden;
+    }
+
+    .doc-panel.done {
+      border-color: rgba(10, 200, 185, 0.6);
+    }
+
+    .doc-poster {
+      position: relative;
+      height: 100%;
+      background: #04080f;
+      border-right: 1px solid var(--lol-gold-dim);
+      overflow: hidden;
+    }
+
+    .doc-poster img.still-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doc-poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(1, 10, 19, 0.25) 0%, transparent 40%, rgba(1, 10, 19, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .doc-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .doc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .doc-count {
+      font: 700 11px/1 "JetBrains Mono", monospace;
+      letter-spacing: 0.1em;
+      color: var(--lol-hex-glow);
+    }
+
+    .doc-parts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-part-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      background: rgba(1, 10, 19, 0.7);
+      border: 1px solid rgba(120, 90, 40, 0.4);
+      color: var(--muted);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .doc-part-btn:hover:not(:disabled) {
+      border-color: var(--lol-gold);
+      color: var(--lol-gold-bright);
+      background: rgba(10, 20, 40, 0.85);
+    }
+
+    .doc-part-btn[aria-pressed="true"] {
+      border-color: rgba(10, 200, 185, 0.55);
+      background: rgba(10, 200, 185, 0.1);
+      color: var(--lol-gold-bright);
+    }
+
+    .doc-part-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .part-diamond {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--lol-gold);
+      background: rgba(1, 10, 19, 0.9);
+      transform: rotate(45deg);
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .doc-part-btn[aria-pressed="true"] .part-diamond {
+      background: var(--lol-hex);
+      border-color: var(--lol-hex-glow);
+      box-shadow: 0 0 10px rgba(77, 243, 227, 0.55);
+    }
+
+    .part-diamond svg {
+      width: 10px;
+      height: 10px;
+      transform: rotate(-45deg);
+      opacity: 0;
+      stroke: #010a13;
+      stroke-width: 3.2;
+      fill: none;
+    }
+
+    .doc-part-btn[aria-pressed="true"] .part-diamond svg { opacity: 1; }
+
+    .part-num {
+      font: 700 10.5px/1 "JetBrains Mono", monospace;
+      color: var(--lol-gold);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .part-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    footer {
+      border-top: 1px solid var(--lol-gold-dark);
+      padding: 22px 0 36px;
+      width: min(1420px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font: 600 11px/1.5 "JetBrains Mono", monospace;
+    }
+
+    footer a { color: var(--lol-gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 1024px) {
+      .triptych { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-inner { grid-template-columns: minmax(0, 1fr) 160px; }
+    }
+
+    @media (max-width: 860px) {
+      .client-bar-inner {
+        flex-wrap: wrap;
+        min-height: 0;
+        padding-top: 10px;
+        gap: 10px 12px;
+      }
+
+      .client-brand img {
+        height: 28px;
+        width: auto;
+      }
+
+      .client-right {
+        margin-left: auto;
+        gap: 10px;
+      }
+
+      .client-tabs {
+        order: 3;
+        width: 100%;
+        margin-right: 0;
+        border-top: 1px solid rgba(200, 170, 110, 0.16);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tab-btn {
+        min-height: 44px;
+        padding: 0 12px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-poster-cutout { display: none; }
+      .triptych { grid-template-columns: 1fr; }
+      .doc-panel { grid-template-columns: 1fr; }
+      .doc-poster { max-height: 260px; border-right: 0; border-bottom: 1px solid var(--lol-gold-dim); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .chapter, .chapter-still img.still-photo, .hex-ring-fill { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="client-bar" id="top">
+    <div class="client-bar-inner">
+      <a class="client-brand" href="#top" aria-label="Arcane Archive home">
+        <img src="arcane-logo.webp" alt="Arcane: League of Legends">
+      </a>
+
+      <nav class="client-tabs" aria-label="Season navigation">
+        <button class="tab-btn is-active" type="button" data-filter="all">All Chapters</button>
+        <button class="tab-btn" type="button" data-filter="1">Season I</button>
+        <button class="tab-btn" type="button" data-filter="2">Season II</button>
+        <button class="tab-btn" type="button" data-filter="0">Bridging the Rift</button>
+      </nav>
+
+      <div class="client-right">
+        <div class="hex-ring" aria-label="Watch progress">
+          <svg class="hex-ring-svg" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="hex-ring-track" cx="20" cy="20" r="16"/>
+            <circle class="hex-ring-fill" id="ringFill" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
+          </svg>
+          <div class="hex-ring-text">
+            <span class="hex-ring-count" id="ringCount">0 / 18</span>
+            <span class="hex-ring-sub" id="ringPercent">0% SYNCED</span>
+          </div>
+        </div>
+        <a class="client-link" href="/">Sites</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-stage" aria-labelledby="hero-title">
+    <img class="hero-backdrop" id="heroBackdrop" src="https://static.tvmaze.com/uploads/images/original_untouched/373/933222.jpg" alt="" referrerpolicy="no-referrer">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">RUNETERRA · PILTOVER &amp; ZAUN</div>
+        <h1 id="hero-title" style="margin:0"><img class="hero-logo" src="arcane-logo.webp" alt="Arcane: League of Legends"></h1>
+        <p class="hero-sub">
+          League of Legends universe watch chronicle. Filter by Champion, browse Act by Act, and light up Hextech runes as you watch.
+        </p>
+
+        <div class="next-spotlight" aria-live="polite">
+          <div>
+            <div class="next-spot-label">NEXT CHAPTER</div>
+            <div class="next-spot-title" id="nextTitle">Loading…</div>
+            <div class="next-spot-meta" id="nextMeta">Connecting to Hexcore</div>
+          </div>
+          <div class="champ-row" id="nextChamps"></div>
+          <button class="next-spot-btn" id="playNextBtn" type="button" disabled>Mark Watched</button>
+        </div>
+      </div>
+
+      <div class="hero-poster-cutout">
+        <img id="showPoster" src="https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg" alt="Arcane key art poster" referrerpolicy="no-referrer">
+      </div>
+    </div>
+  </section>
+
+  <main class="main-shell">
+    <div class="roster-bar">
+      <div class="roster-left" id="rosterFilter" role="group" aria-label="Filter by League of Legends champion">
+        <span class="roster-label">Champions</span>
+      </div>
+      <div class="sync-status" id="status" role="status" aria-live="polite">Connecting…</div>
+    </div>
+
+    <div id="checklist"></div>
+  </main>
+
+  <footer>
+    <span>ARCANE ARCHIVE · LEAGUE OF LEGENDS × FORTICHE WATCH LOG</span>
+    <span>Stills: <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a> (CC BY-SA) · Champions: Riot Data Dragon · <a href="/">OccasionalSites</a></span>
+  </footer>
+
+  <script>
+    const DB_URL = "/.netlify/functions/arcane-checklist";
+    const ACT_NAMES = {
+      "1-1": "Season I · Act I — The Spark",
+      "1-2": "Season I · Act II — Progress Day",
+      "1-3": "Season I · Act III — The Monster You Created",
+      "2-1": "Season II · Act I — Heavy Is the Crown",
+      "2-2": "Season II · Act II — Paint the Town Blue",
+      "2-3": "Season II · Act III — Glorious Evolution",
+      "0-0": "Docuseries · Bridging the Rift"
+    };
+
+    let checklist = null;
+    let progressAvailable = false;
+    let activeSeason = "all";
+    let activeChampion = null;
+    let nextEpisodeId = null;
+
+    function championIconUrl(id) {
+      const version = checklist?.ddragonVersion || "16.24.1";
+      return `https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${encodeURIComponent(id)}.png`;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeSeason = btn.dataset.filter;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+        if (checklist) renderChecklist();
+      });
+    });
+
+    document.getElementById("playNextBtn").addEventListener("click", () => {
+      if (nextEpisodeId && progressAvailable) toggleItem(nextEpisodeId, true);
+    });
+
+    async function loadChecklist() {
+      try {
+        setStatus("Syncing…");
+        const response = await fetch(DB_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load checklist");
+        const data = await response.json();
+        if (!data || !Array.isArray(data.items)) throw new Error("Invalid checklist JSON");
+        checklist = data;
+        progressAvailable = true;
+        if (data.showPoster) document.getElementById("showPoster").src = data.showPoster;
+        renderRoster();
+        renderChecklist();
+        setStatus(formatSyncStatus(data.stats?.updatedAt));
+      } catch (error) {
+        console.error(error);
+        try {
+          const fallback = await fetch("./checklist.json");
+          if (!fallback.ok) throw new Error("Catalog unavailable");
+          const data = await fallback.json();
+          checklist = {
+            ...data,
+            items: data.items.map(item => ({
+              ...item,
+              done: false,
+              ...(item.episodes && { episodes: item.episodes.map(ep => ({ ...ep, done: false })) })
+            }))
+          };
+          progressAvailable = false;
+          renderRoster();
+          renderChecklist();
+          setStatus("Static catalog preview · Connect Netlify to save progress", true);
+        } catch {
+          document.getElementById("checklist").textContent = "Could not load the Arcane archive.";
+          setStatus("Connection failed", true);
+        }
+      }
+    }
+
+    function renderRoster() {
+      const bar = document.getElementById("rosterFilter");
+      bar.querySelectorAll(".champ-filter-btn").forEach(el => el.remove());
+      for (const champ of checklist.champions || []) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "champ-filter-btn" + (activeChampion === champ ? " is-active" : "");
+        btn.title = `Filter episodes with ${champ}`;
+        btn.setAttribute("aria-label", `Filter episodes with ${champ}`);
+        const img = document.createElement("img");
+        img.src = championIconUrl(champ);
+        img.alt = champ;
+        img.loading = "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", () => {
+          activeChampion = activeChampion === champ ? null : champ;
+          renderRoster();
+          renderChecklist();
+        });
+        bar.appendChild(btn);
+      }
+    }
+
+    function formatSyncStatus(updatedAt) {
+      if (!updatedAt) return "Hexcore Synced";
+      const d = new Date(updatedAt);
+      return Number.isNaN(d.getTime()) ? "Hexcore Synced" : `Synced · ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+    function findEntry(id) {
+      return checklist.items.find(item => item.id === id) || checklist.items.flatMap(item => item.episodes || []).find(ep => ep.id === id);
+    }
+
+    async function toggleItem(id, done) {
+      const item = findEntry(id);
+      const previous = item?.done;
+      if (!item || !progressAvailable) return;
+
+      try {
+        setStatus("Saving…");
+        item.done = done;
+        syncItem(id);
+        updateOverallProgress();
+
+        const saveResponse = await fetch(DB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, done })
+        });
+        if (!saveResponse.ok) throw new Error("SAVE_FAILED");
+        const result = await saveResponse.json();
+        item.done = result.item.done;
+        syncItem(id);
+        updateOverallProgress();
+        setStatus(formatSyncStatus(result.updatedAt));
+      } catch (error) {
+        console.error(error);
+        item.done = previous;
+        syncItem(id);
+        updateOverallProgress();
+        setStatus("Save failed · Previous state restored", true);
+      }
+    }
+
+    async function toggleBatch(ids, done, button) {
+      if (!progressAvailable || !ids.length) return;
+      const previous = ids.map(id => [id, findEntry(id)?.done]);
+      if (button) button.disabled = true;
+
+      try {
+        setStatus("Saving Act…");
+        ids.forEach(id => {
+          const entry = findEntry(id);
+          if (entry) entry.done = done;
+          syncItem(id);
+        });
+        updateOverallProgress();
+
+        const response = await fetch(DB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ids, done })
+        });
+        if (!response.ok) throw new Error("BATCH_SAVE_FAILED");
+        const result = await response.json();
+        setStatus(formatSyncStatus(result.updatedAt));
+      } catch (error) {
+        console.error(error);
+        previous.forEach(([id, prev]) => {
+          const entry = findEntry(id);
+          if (entry) entry.done = prev;
+          syncItem(id);
+        });
+        updateOverallProgress();
+        setStatus("Act save failed · Restored", true);
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist");
+      container.replaceChildren();
+
+      const visible = checklist.items.filter(item => {
+        if (activeSeason !== "all" && String(item.season) !== activeSeason) return false;
+        if (activeChampion && !(item.champions || []).includes(activeChampion)) return false;
+        return true;
+      });
+
+      const groups = [];
+      for (const item of visible) {
+        const key = `${item.season}-${item.act}`;
+        let group = groups.find(g => g.key === key);
+        if (!group) {
+          group = { key, title: ACT_NAMES[key] || `Season ${item.season} · Act ${item.act}`, items: [] };
+          groups.push(group);
+        }
+        group.items.push(item);
+      }
+
+      for (const group of groups) {
+        const section = document.createElement("section");
+        section.className = "act-section";
+        section.dataset.groupKey = group.key;
+
+        const heading = document.createElement("div");
+        heading.className = "act-heading";
+
+        const h2 = document.createElement("h2");
+        const [prefix, subtitle] = group.title.split(" — ");
+        if (subtitle) {
+          h2.innerHTML = `${escapeHtml(prefix)} — <span>${escapeHtml(subtitle)}</span>`;
+        } else {
+          h2.textContent = group.title;
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "act-meta";
+
+        const count = document.createElement("span");
+        count.className = "act-count";
+        const isDocGroup = group.items.every(i => i.episodes);
+        if (isDocGroup) {
+          const allEps = group.items.flatMap(i => i.episodes);
+          count.textContent = progressAvailable
+            ? `${allEps.filter(e => e.done).length} / ${allEps.length} PARTS WATCHED`
+            : `${allEps.length} PARTS`;
+        } else {
+          count.textContent = progressAvailable
+            ? `${group.items.filter(i => i.done).length} / ${group.items.length} WATCHED`
+            : `${group.items.length} CHAPTERS`;
+        }
+        meta.appendChild(count);
+
+        const batchIds = group.items.flatMap(i => (i.episodes ? i.episodes.map(e => e.id) : [i.id]));
+        const batchBtn = document.createElement("button");
+        batchBtn.type = "button";
+        batchBtn.className = "act-batch-btn";
+        batchBtn.disabled = !progressAvailable;
+        batchBtn.textContent = group.items.every(i => i.done)
+          ? (isDocGroup ? "Clear All" : "Clear Act")
+          : (isDocGroup ? "Mark All" : "Mark Act");
+        batchBtn.addEventListener("click", () => toggleBatch(batchIds, !group.items.every(i => i.done), batchBtn));
+        meta.appendChild(batchBtn);
+
+        heading.append(h2, meta);
+
+        const grid = document.createElement("div");
+        grid.className = "triptych";
+        group.items.forEach(item => grid.appendChild(item.episodes ? createDocPanel(item) : createChapter(item)));
+
+        section.append(heading, grid);
+        container.appendChild(section);
+      }
+
+      updateOverallProgress();
+    }
+
+    function createDocPanel(item) {
+      const panel = document.createElement("article");
+      panel.dataset.titleId = item.id;
+      panel.className = "doc-panel" + (item.done ? " done" : "");
+
+      const poster = document.createElement("div");
+      poster.className = "doc-poster";
+
+      if (item.poster) {
+        const img = document.createElement("img");
+        img.className = "still-photo";
+        img.src = item.poster;
+        img.alt = `${item.title} poster`;
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        poster.appendChild(img);
+      }
+
+      if (item.champions?.length) {
+        const champs = document.createElement("div");
+        champs.className = "chapter-champs";
+        for (const c of item.champions.slice(0, 4)) {
+          const med = document.createElement("span");
+          med.className = "champ-medallion";
+          med.title = c;
+          const cImg = document.createElement("img");
+          cImg.src = championIconUrl(c);
+          cImg.alt = c;
+          cImg.loading = "lazy";
+          med.appendChild(cImg);
+          champs.appendChild(med);
+        }
+        poster.appendChild(champs);
+      }
+
+      const footer = document.createElement("div");
+      footer.className = "chapter-still-footer";
+      footer.innerHTML = `<span>${escapeHtml(item.code || "DOCUSERIES")}</span><span>${escapeHtml(item.runtime || "")}</span>`;
+      poster.appendChild(footer);
+
+      const body = document.createElement("div");
+      body.className = "doc-body";
+
+      const intro = document.createElement("div");
+      const header = document.createElement("div");
+      header.className = "doc-header";
+
+      const title = document.createElement("h3");
+      title.className = "chapter-title";
+      title.textContent = item.title;
+
+      const count = document.createElement("span");
+      count.className = "doc-count";
+      count.textContent = episodeSummary(item);
+
+      header.append(title, count);
+
+      const date = document.createElement("div");
+      date.className = "chapter-date";
+      date.textContent = item.year;
+
+      const note = document.createElement("p");
+      note.className = "chapter-note";
+      note.textContent = item.note || "";
+
+      intro.append(header, date, note);
+
+      const parts = document.createElement("div");
+      parts.className = "doc-parts";
+      for (const ep of item.episodes) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "doc-part-btn";
+        btn.dataset.itemToggle = ep.id;
+        btn.disabled = !progressAvailable;
+        btn.setAttribute("aria-pressed", String(Boolean(ep.done)));
+        btn.innerHTML = `
+          <span class="part-diamond" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><polyline points="3,8 6.5,11.5 13,4.5"/></svg>
+          </span>
+          <span>
+            <span class="part-num">PART ${String(ep.number).padStart(2, "0")}</span>
+            <span class="part-title">${escapeHtml(ep.title)}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => toggleItem(ep.id, !ep.done));
+        parts.appendChild(btn);
+      }
+
+      body.append(intro, parts);
+      panel.append(poster, body);
+      return panel;
+    }
+
+    function createChapter(item) {
+      const card = document.createElement("article");
+      card.dataset.titleId = item.id;
+      card.className = "chapter" + (item.done ? " done" : "");
+
+      const still = document.createElement("div");
+      still.className = "chapter-still";
+
+      if (item.poster) {
+        const img = document.createElement("img");
+        img.className = "still-photo";
+        img.src = item.poster;
+        img.alt = `${item.title} still`;
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        still.appendChild(img);
+      }
+
+      if (item.champions?.length) {
+        const champs = document.createElement("div");
+        champs.className = "chapter-champs";
+        for (const c of item.champions.slice(0, 4)) {
+          const med = document.createElement("span");
+          med.className = "champ-medallion";
+          med.title = c;
+          const cImg = document.createElement("img");
+          cImg.src = championIconUrl(c);
+          cImg.alt = c;
+          cImg.loading = "lazy";
+          med.appendChild(cImg);
+          champs.appendChild(med);
+        }
+        still.appendChild(champs);
+      }
+
+      if (!item.episodes) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "rune-toggle";
+        toggle.dataset.itemToggle = item.id;
+        toggle.disabled = !progressAvailable;
+        toggle.setAttribute("aria-pressed", String(Boolean(item.done)));
+        toggle.setAttribute("aria-label", `${item.done ? "Unmark" : "Mark"} ${item.title} as watched`);
+        toggle.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3,8 6.5,11.5 13,4.5"/></svg>`;
+        toggle.addEventListener("click", () => toggleItem(item.id, !item.done));
+        still.appendChild(toggle);
+      }
+
+      const footer = document.createElement("div");
+      footer.className = "chapter-still-footer";
+      footer.innerHTML = `<span>${escapeHtml(item.code || "")}</span><span>${escapeHtml(item.runtime || "")}</span>`;
+      still.appendChild(footer);
+
+      const body = document.createElement("div");
+      body.className = "chapter-body";
+
+      const title = document.createElement("h3");
+      title.className = "chapter-title";
+      title.textContent = item.title;
+
+      const date = document.createElement("div");
+      date.className = "chapter-date";
+      date.textContent = item.year;
+
+      const note = document.createElement("p");
+      note.className = "chapter-note";
+      note.textContent = item.note || "";
+
+      body.append(title, date, note);
+
+      if (item.episodes) {
+        const details = document.createElement("details");
+        details.className = "episodes";
+        const summary = document.createElement("summary");
+        summary.textContent = episodeSummary(item);
+        details.appendChild(summary);
+        for (const ep of item.episodes) {
+          const row = document.createElement("label");
+          row.className = "episode-row";
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = Boolean(ep.done);
+          input.disabled = !progressAvailable;
+          input.dataset.itemId = ep.id;
+          input.addEventListener("change", e => toggleItem(ep.id, e.target.checked));
+          const text = document.createElement("span");
+          text.textContent = `${String(ep.number).padStart(2, "0")} · ${ep.title}`;
+          row.append(input, text);
+          details.appendChild(row);
+        }
+        body.appendChild(details);
+      }
+
+      card.append(still, body);
+      return card;
+    }
+
+    function episodeSummary(item) {
+      return progressAvailable
+        ? `${item.episodes.filter(ep => ep.done).length} / ${item.episodes.length} PARTS WATCHED`
+        : `${item.episodes.length} PARTS`;
+    }
+
+    function syncItem(id) {
+      const entry = findEntry(id);
+      const epToggle = document.querySelector(`[data-item-toggle="${cssEscape(id)}"]`);
+      if (epToggle && entry) {
+        epToggle.setAttribute("aria-pressed", String(Boolean(entry.done)));
+      }
+
+      const parent = checklist.items.find(item => item.id === id || item.episodes?.some(ep => ep.id === id));
+      if (!parent) return;
+      if (parent.episodes) parent.done = parent.episodes.every(ep => ep.done);
+
+      const card = document.querySelector(`[data-title-id="${cssEscape(parent.id)}"]`);
+      if (!card) return;
+      card.classList.toggle("done", parent.done);
+
+      const toggle = card.querySelector(`[data-item-toggle="${cssEscape(parent.id)}"]`);
+      if (toggle) {
+        toggle.setAttribute("aria-pressed", String(Boolean(parent.done)));
+        toggle.setAttribute("aria-label", `${parent.done ? "Unmark" : "Mark"} ${parent.title} as watched`);
+      }
+
+      if (parent.episodes) {
+        const countEl = card.querySelector(".doc-count");
+        if (countEl) countEl.textContent = episodeSummary(parent);
+      }
+    }
+
+    function updateOverallProgress() {
+      const mainItems = checklist.items.filter(item => !item.optional);
+      const done = mainItems.filter(item => item.done).length;
+      const total = mainItems.length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      const circumference = 100.53;
+
+      document.getElementById("ringCount").textContent = progressAvailable ? `${done} / ${total}` : `0 / ${total}`;
+      document.getElementById("ringPercent").textContent = progressAvailable ? `${percent}% SYNCED` : "PREVIEW";
+      document.getElementById("ringFill").style.strokeDashoffset = progressAvailable
+        ? String(circumference - (circumference * (done / (total || 1))))
+        : String(circumference);
+
+      document.querySelectorAll(".act-section").forEach(section => {
+        const key = section.dataset.groupKey;
+        const items = checklist.items.filter(i => `${i.season}-${i.act}` === key && (!activeChampion || (i.champions || []).includes(activeChampion)));
+        const isDocGroup = items.length && items.every(i => i.episodes);
+        const countEl = section.querySelector(".act-count");
+        if (countEl && progressAvailable) {
+          if (isDocGroup) {
+            const allEps = items.flatMap(i => i.episodes);
+            countEl.textContent = `${allEps.filter(e => e.done).length} / ${allEps.length} PARTS WATCHED`;
+          } else {
+            countEl.textContent = `${items.filter(i => i.done).length} / ${items.length} WATCHED`;
+          }
+        }
+        const batchBtn = section.querySelector(".act-batch-btn");
+        if (batchBtn && progressAvailable) {
+          batchBtn.textContent = items.every(i => i.done)
+            ? (isDocGroup ? "Clear All" : "Clear Act")
+            : (isDocGroup ? "Mark All" : "Mark Act");
+        }
+      });
+
+      const next = progressAvailable && checklist.items.find(item => !item.done && (!item.episodes || item.episodes.some(ep => !ep.done)));
+      const nextTitle = document.getElementById("nextTitle");
+      const nextMeta = document.getElementById("nextMeta");
+      const nextChamps = document.getElementById("nextChamps");
+      const heroBackdrop = document.getElementById("heroBackdrop");
+      const playNextBtn = document.getElementById("playNextBtn");
+
+      nextChamps.replaceChildren();
+      if (!progressAvailable) {
+        nextEpisodeId = null;
+        nextTitle.textContent = "Welcome to Piltover & Zaun";
+        nextMeta.textContent = "18 Episodes · 2 Seasons · 6 Acts";
+        playNextBtn.disabled = true;
+      } else if (next) {
+        nextEpisodeId = next.episodes ? next.episodes.find(ep => !ep.done)?.id || null : next.id;
+        nextTitle.textContent = next.title;
+        nextMeta.textContent = `${next.code} · ${next.year} · ${next.runtime}`;
+        if (next.poster) heroBackdrop.src = next.poster;
+        for (const c of next.champions || []) {
+          const med = document.createElement("span");
+          med.className = "champ-medallion";
+          med.title = c;
+          const img = document.createElement("img");
+          img.src = championIconUrl(c);
+          img.alt = c;
+          med.appendChild(img);
+          nextChamps.appendChild(med);
+        }
+        playNextBtn.disabled = !nextEpisodeId;
+      } else {
+        nextEpisodeId = null;
+        nextTitle.textContent = "All Arcane Chapters Watched";
+        nextMeta.textContent = "Piltover & Zaun Archive Complete";
+        playNextBtn.disabled = true;
+      }
+    }
+
+    function setStatus(text, isError = false) {
+      const status = document.getElementById("status");
+      status.textContent = text;
+      status.classList.toggle("is-error", isError);
+    }
+
+    function escapeHtml(value) {
+      return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    }
+
+    function cssEscape(value) {
+      return window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
+    }
+
+    loadChecklist();
+  </script>
+</body>
+</html>
