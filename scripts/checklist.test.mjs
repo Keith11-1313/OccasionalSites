@@ -77,7 +77,7 @@ test("legacy season completion migrates to episodes, and a saved false overrides
   assert.equal(data.items.find(item => item.id === series.id).done, false);
   assert.equal(data.items.find(item => item.id === series.id).episodes[1].done, true);
   assert.equal((await handler(request({ id:"p6-visionquest-e03",done:true }))).status, 400);
-  assert.equal((await handler(request({ id:"p6-07",done:true }))).status, 400);
+  assert.equal((await handler(request({ id:"p6-08",done:true }))).status, 400);
   assert.equal((await handler(request({ id:"p4-01-e99",done:true }))).status, 404);
 });
 
