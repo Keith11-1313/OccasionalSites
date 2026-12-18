@@ -2,6 +2,42 @@
   "title": "MCU Watch Checklist",
   "items": [
     {
+      "id": "p1-xmen",
+      "phase": 0,
+      "title": "X-Men",
+      "year": "July 14, 2000",
+      "optional": true,
+      "poster": "https://resizing.flixster.com/-lOmO_79RBMqCyZNb-joiLOxjNc=/206x305/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p25028_p_v8_ab.jpg",
+      "kind": "movie",
+      "releaseDateSource": "https://www.rottentomatoes.com/m/xmen",
+      "audience": {
+        "source": "Rotten Tomatoes",
+        "percent": 83,
+        "bandedRatingCount": "250,000+ Ratings",
+        "population": "All Audience",
+        "url": "https://www.rottentomatoes.com/m/xmen",
+        "checkedAt": "2026-12-18T11:12:05.187Z"
+      }
+    },
+    {
+      "id": "p1-x2",
+      "phase": 0,
+      "title": "X2: X-Men United",
+      "year": "May 2, 2003",
+      "optional": true,
+      "poster": "https://resizing.flixster.com/xcsQhFtFgUvh8UeVCnwM4vFuDLk=/206x305/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p31889_p_v11_ba.jpg",
+      "kind": "movie",
+      "releaseDateSource": "https://www.rottentomatoes.com/m/x2",
+      "audience": {
+        "source": "Rotten Tomatoes",
+        "percent": 85,
+        "bandedRatingCount": "250,000+ Ratings",
+        "population": "All Audience",
+        "url": "https://www.rottentomatoes.com/m/x2_xmen_united",
+        "checkedAt": "2026-12-18T11:12:05.622Z"
+      }
+    },
+    {
       "id": "p1-01",
       "phase": 1,
       "title": "Iron Man",
@@ -14,9 +50,10 @@
         "liked": 225930,
         "notLiked": 22652,
         "percent": 91,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/iron_man",
-        "checkedAt": "2026-10-19T02:36:53.608Z"
+        "checkedAt": "2026-12-18T11:12:05.818Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/iron_man"
     },
@@ -33,9 +70,10 @@
         "liked": 57919,
         "notLiked": 26014,
         "percent": 69,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/the_incredible_hulk",
-        "checkedAt": "2026-10-19T02:36:54.010Z"
+        "checkedAt": "2026-12-18T11:12:07.113Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/the_incredible_hulk"
     },
@@ -52,9 +90,10 @@
         "liked": 92798,
         "notLiked": 37639,
         "percent": 71,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/iron_man_2",
-        "checkedAt": "2026-10-19T02:36:54.451Z"
+        "checkedAt": "2026-12-18T11:12:05.966Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/iron_man_2"
     },
@@ -71,9 +110,10 @@
         "liked": 114157,
         "notLiked": 36774,
         "percent": 76,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/thor",
-        "checkedAt": "2026-10-19T02:36:54.437Z"
+        "checkedAt": "2026-12-18T11:12:06.164Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/thor"
     },
@@ -90,9 +130,10 @@
         "liked": 77898,
         "notLiked": 25342,
         "percent": 75,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/captain_america_the_first_avenger",
-        "checkedAt": "2026-10-19T02:36:54.369Z"
+        "checkedAt": "2026-12-18T11:12:07.008Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/captain_america_the_first_avenger"
     },
@@ -109,9 +150,10 @@
         "liked": 287530,
         "notLiked": 27979,
         "percent": 91,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/marvels_the_avengers",
-        "checkedAt": "2026-10-19T02:36:54.960Z"
+        "checkedAt": "2026-12-18T11:12:06.665Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/marvels_the_avengers"
     },
@@ -128,9 +170,10 @@
         "liked": 121732,
         "notLiked": 35137,
         "percent": 78,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/iron_man_3",
-        "checkedAt": "2026-10-19T02:36:54.789Z"
+        "checkedAt": "2026-12-18T11:12:07.833Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/iron_man_3"
     },
@@ -147,9 +190,10 @@
         "liked": 76937,
         "notLiked": 26514,
         "percent": 74,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/thor_the_dark_world",
-        "checkedAt": "2026-10-19T02:36:54.811Z"
+        "checkedAt": "2026-12-18T11:12:07.542Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/thor_the_dark_world"
     },
@@ -166,11 +210,30 @@
         "liked": 111297,
         "notLiked": 9889,
         "percent": 92,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/captain_america_the_winter_soldier_2014",
-        "checkedAt": "2026-10-19T02:36:55.887Z"
+        "checkedAt": "2026-12-18T11:12:07.761Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/captain_america_the_winter_soldier_2014"
+    },
+    {
+      "id": "p2-xmen-dofp",
+      "phase": 2,
+      "title": "X-Men: Days of Future Past",
+      "year": "May 23, 2014",
+      "optional": true,
+      "poster": "https://resizing.flixster.com/y5zaHi7ATk4SMgnwJ_lvLLsZEds=/206x305/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p10063537_p_v8_ab.jpg",
+      "kind": "movie",
+      "releaseDateSource": "https://www.rottentomatoes.com/m/x_men_days_of_future_past",
+      "audience": {
+        "source": "Rotten Tomatoes",
+        "percent": 91,
+        "bandedRatingCount": "250,000+ Ratings",
+        "population": "All Audience",
+        "url": "https://www.rottentomatoes.com/m/x_men_days_of_future_past",
+        "checkedAt": "2026-12-18T11:12:07.940Z"
+      }
     },
     {
       "id": "p2-06",
@@ -185,9 +248,10 @@
         "liked": 129554,
         "notLiked": 10725,
         "percent": 92,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/guardians_of_the_galaxy",
-        "checkedAt": "2026-10-19T02:36:55.370Z"
+        "checkedAt": "2026-12-18T11:12:08.657Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/guardians_of_the_galaxy"
     },
@@ -204,9 +268,10 @@
         "liked": 83862,
         "notLiked": 17885,
         "percent": 82,
+        "bandedRatingCount": "250,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/avengers_age_of_ultron",
-        "checkedAt": "2026-10-19T02:36:55.328Z"
+        "checkedAt": "2026-12-18T11:12:08.144Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/avengers_age_of_ultron"
     },
@@ -223,11 +288,30 @@
         "liked": 61124,
         "notLiked": 10504,
         "percent": 85,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/antman",
-        "checkedAt": "2026-10-19T02:36:55.629Z"
+        "checkedAt": "2026-12-18T11:12:08.457Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/antman"
+    },
+    {
+      "id": "p3-deadpool",
+      "phase": 3,
+      "title": "Deadpool",
+      "year": "February 12, 2016",
+      "optional": true,
+      "poster": "https://resizing.flixster.com/_Kn0xpnlO2DJt_CvKIEddywD89c=/206x305/v2/https://resizing.flixster.com/JK6oR_ocrhYq1fFi1fTmVhdDtR4=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzg3NGEwM2NkLTI2N2QtNDk4ZS05OGY5LWU0MmQ5NzAyZGJmMC53ZWJw",
+      "kind": "movie",
+      "releaseDateSource": "https://www.rottentomatoes.com/m/deadpool",
+      "audience": {
+        "source": "Rotten Tomatoes",
+        "percent": 90,
+        "bandedRatingCount": "100,000+ Ratings",
+        "population": "All Audience",
+        "url": "https://www.rottentomatoes.com/m/deadpool",
+        "checkedAt": "2026-12-18T11:12:10.611Z"
+      }
     },
     {
       "id": "p3-01",
@@ -242,9 +326,10 @@
         "liked": 81922,
         "notLiked": 9827,
         "percent": 89,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/captain_america_civil_war",
-        "checkedAt": "2026-10-19T02:36:55.756Z"
+        "checkedAt": "2026-12-18T11:12:08.566Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/captain_america_civil_war"
     },
@@ -261,9 +346,10 @@
         "liked": 49516,
         "notLiked": 8292,
         "percent": 86,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/doctor_strange_2016",
-        "checkedAt": "2026-10-19T02:36:56.761Z"
+        "checkedAt": "2026-12-18T11:12:09.274Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/doctor_strange_2016"
     },
@@ -280,9 +366,10 @@
         "liked": 50758,
         "notLiked": 7592,
         "percent": 87,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/guardians_of_the_galaxy_vol_2",
-        "checkedAt": "2026-10-19T02:36:56.528Z"
+        "checkedAt": "2026-12-18T11:12:09.114Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/guardians_of_the_galaxy_vol_2"
     },
@@ -299,9 +386,10 @@
         "liked": 46315,
         "notLiked": 6990,
         "percent": 87,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/spider_man_homecoming",
-        "checkedAt": "2026-10-19T02:36:56.399Z"
+        "checkedAt": "2026-12-18T11:12:09.744Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/spider_man_homecoming"
     },
@@ -318,9 +406,10 @@
         "liked": 40251,
         "notLiked": 5841,
         "percent": 87,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/thor_ragnarok_2017",
-        "checkedAt": "2026-10-19T02:36:56.661Z"
+        "checkedAt": "2026-12-18T11:12:09.642Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/thor_ragnarok_2017"
     },
@@ -337,9 +426,10 @@
         "liked": 16250,
         "notLiked": 4300,
         "percent": 79,
+        "bandedRatingCount": "50,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/black_panther_2018",
-        "checkedAt": "2026-10-19T02:36:57.744Z"
+        "checkedAt": "2026-12-18T11:12:10.196Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/black_panther_2018"
     },
@@ -356,11 +446,30 @@
         "liked": 44422,
         "notLiked": 3833,
         "percent": 92,
+        "bandedRatingCount": "50,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/avengers_infinity_war",
-        "checkedAt": "2026-10-19T02:36:57.064Z"
+        "checkedAt": "2026-12-18T11:12:10.146Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/avengers_infinity_war"
+    },
+    {
+      "id": "p3-deadpool-2",
+      "phase": 3,
+      "title": "Deadpool 2",
+      "year": "May 18, 2018",
+      "optional": true,
+      "poster": "https://resizing.flixster.com/N0eH69uoOEzh6fURDSox05_1N40=/206x305/v2/https://resizing.flixster.com/ZKG2zsBTYwJKVqFfEOot8rS-GOo=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2NiZDFiYTE4LTdlOWQtNDBjNS1hZThlLWRlYWEzOTI3ZWNjMC53ZWJw",
+      "kind": "movie",
+      "releaseDateSource": "https://www.rottentomatoes.com/m/deadpool_2",
+      "audience": {
+        "source": "Rotten Tomatoes",
+        "percent": 85,
+        "bandedRatingCount": "25,000+ Ratings",
+        "population": "All Audience",
+        "url": "https://www.rottentomatoes.com/m/deadpool_2",
+        "checkedAt": "2026-12-18T11:12:10.807Z"
+      }
     },
     {
       "id": "p3-08",
@@ -375,9 +484,10 @@
         "liked": 14645,
         "notLiked": 4035,
         "percent": 78,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/ant_man_and_the_wasp",
-        "checkedAt": "2026-10-19T02:36:57.026Z"
+        "checkedAt": "2026-12-18T11:12:10.602Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/ant_man_and_the_wasp"
     },
@@ -394,9 +504,10 @@
         "liked": 27725,
         "notLiked": 36146,
         "percent": 45,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/captain_marvel",
-        "checkedAt": "2026-10-19T02:36:57.405Z"
+        "checkedAt": "2026-12-18T11:12:11.478Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/captain_marvel"
     },
@@ -412,10 +523,11 @@
         "source": "Rotten Tomatoes",
         "liked": 69111,
         "notLiked": 7292,
-        "percent": 90,
+        "percent": 91,
+        "bandedRatingCount": "50,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/avengers_endgame",
-        "checkedAt": "2026-10-19T02:36:57.361Z"
+        "checkedAt": "2026-12-18T11:12:11.081Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/avengers_endgame"
     },
@@ -432,9 +544,10 @@
         "liked": 93740,
         "notLiked": 7959,
         "percent": 92,
+        "bandedRatingCount": "100,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/spider_man_far_from_home",
-        "checkedAt": "2026-10-19T02:36:57.891Z"
+        "checkedAt": "2026-12-18T11:12:12.136Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/spider_man_far_from_home"
     },
@@ -508,9 +621,10 @@
         "liked": 11038,
         "notLiked": 1564,
         "percent": 88,
+        "bandedRatingCount": "10,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/wandavision/s01",
-        "checkedAt": "2026-10-19T02:36:59.273Z"
+        "checkedAt": "2026-12-18T11:12:12.463Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/wandavision/s01"
     },
@@ -566,9 +680,10 @@
         "liked": 8086,
         "notLiked": 2072,
         "percent": 80,
+        "bandedRatingCount": "10,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/the_falcon_and_the_winter_soldier/s01",
-        "checkedAt": "2026-10-19T02:36:59.028Z"
+        "checkedAt": "2026-12-18T11:12:13.023Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/the_falcon_and_the_winter_soldier/s01"
     },
@@ -624,9 +739,10 @@
         "liked": 10905,
         "notLiked": 1154,
         "percent": 90,
+        "bandedRatingCount": "10,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/loki/s01",
-        "checkedAt": "2026-10-19T02:36:59.066Z"
+        "checkedAt": "2026-12-18T11:12:12.456Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/loki/s01"
     },
@@ -643,9 +759,10 @@
         "liked": 25167,
         "notLiked": 7237,
         "percent": 78,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/black_widow_2021",
-        "checkedAt": "2026-10-19T02:36:59.544Z"
+        "checkedAt": "2026-12-18T11:12:13.063Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/black_widow_2021"
     },
@@ -719,9 +836,10 @@
         "liked": 5395,
         "notLiked": 517,
         "percent": 91,
+        "bandedRatingCount": "5,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/what_if_/s01",
-        "checkedAt": "2026-10-19T02:37:30.976Z"
+        "checkedAt": "2026-12-18T11:12:14.216Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/what_if_/s01"
     },
@@ -738,9 +856,10 @@
         "liked": 33144,
         "notLiked": 3026,
         "percent": 92,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/shang_chi_and_the_legend_of_the_ten_rings",
-        "checkedAt": "2026-10-19T02:36:59.633Z"
+        "checkedAt": "2026-12-18T11:12:13.428Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/shang_chi_and_the_legend_of_the_ten_rings"
     },
@@ -757,9 +876,10 @@
         "liked": 35082,
         "notLiked": 14613,
         "percent": 71,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/eternals",
-        "checkedAt": "2026-10-19T02:36:59.957Z"
+        "checkedAt": "2026-12-18T11:12:13.437Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/eternals"
     },
@@ -815,9 +935,10 @@
         "liked": 7012,
         "notLiked": 954,
         "percent": 88,
+        "bandedRatingCount": "5,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/hawkeye/s01",
-        "checkedAt": "2026-10-19T02:37:01.251Z"
+        "checkedAt": "2026-12-18T11:12:17.313Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/hawkeye/s01"
     },
@@ -834,9 +955,10 @@
         "liked": 93485,
         "notLiked": 4199,
         "percent": 96,
+        "bandedRatingCount": "50,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/spider_man_no_way_home",
-        "checkedAt": "2026-10-19T02:37:00.741Z"
+        "checkedAt": "2026-12-18T11:12:17.380Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/spider_man_no_way_home"
     },
@@ -892,9 +1014,10 @@
         "liked": 8507,
         "notLiked": 1118,
         "percent": 88,
+        "bandedRatingCount": "5,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/moon_knight/s01",
-        "checkedAt": "2026-10-19T02:37:01.185Z"
+        "checkedAt": "2026-12-18T11:12:16.061Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/moon_knight/s01"
     },
@@ -911,9 +1034,10 @@
         "liked": 35406,
         "notLiked": 11699,
         "percent": 75,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/doctor_strange_in_the_multiverse_of_madness",
-        "checkedAt": "2026-10-19T02:37:01.357Z"
+        "checkedAt": "2026-12-18T11:12:16.761Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/doctor_strange_in_the_multiverse_of_madness"
     },
@@ -969,9 +1093,10 @@
         "liked": 8562,
         "notLiked": 2191,
         "percent": 80,
+        "bandedRatingCount": "10,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/ms_marvel/s01",
-        "checkedAt": "2026-10-19T02:37:01.480Z"
+        "checkedAt": "2026-12-18T11:12:17.647Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/ms_marvel/s01"
     },
@@ -988,9 +1113,10 @@
         "liked": 25151,
         "notLiked": 19245,
         "percent": 57,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/thor_love_and_thunder",
-        "checkedAt": "2026-10-19T02:37:01.525Z"
+        "checkedAt": "2026-12-18T11:12:18.649Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/thor_love_and_thunder"
     },
@@ -1042,9 +1168,10 @@
         "liked": 385,
         "notLiked": 133,
         "percent": 74,
+        "bandedRatingCount": "500+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/i_am_groot/s01",
-        "checkedAt": "2026-10-19T02:37:01.973Z"
+        "checkedAt": "2026-12-18T11:12:18.003Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/i_am_groot/s01"
     },
@@ -1118,9 +1245,10 @@
         "liked": 6693,
         "notLiked": 14509,
         "percent": 32,
+        "bandedRatingCount": "10,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/she_hulk_attorney_at_law/s01",
-        "checkedAt": "2026-10-19T02:37:02.656Z"
+        "checkedAt": "2026-12-18T11:12:18.013Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/she_hulk_attorney_at_law/s01"
     },
@@ -1137,9 +1265,10 @@
         "liked": 3381,
         "notLiked": 448,
         "percent": 88,
+        "bandedRatingCount": "2,500+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/werewolf_by_night",
-        "checkedAt": "2026-10-19T02:37:01.853Z"
+        "checkedAt": "2026-12-18T11:12:18.528Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/werewolf_by_night"
     },
@@ -1156,9 +1285,10 @@
         "liked": 33002,
         "notLiked": 8966,
         "percent": 79,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/black_panther_wakanda_forever",
-        "checkedAt": "2026-10-19T02:37:02.349Z"
+        "checkedAt": "2026-12-18T11:12:18.897Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/black_panther_wakanda_forever"
     },
@@ -1175,9 +1305,10 @@
         "liked": 2107,
         "notLiked": 488,
         "percent": 81,
+        "bandedRatingCount": "2,500+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/the_guardians_of_the_galaxy_holiday_special",
-        "checkedAt": "2026-10-19T02:37:03.123Z"
+        "checkedAt": "2026-12-18T11:12:19.649Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/the_guardians_of_the_galaxy_holiday_special"
     },
@@ -1194,9 +1325,10 @@
         "liked": 29523,
         "notLiked": 11328,
         "percent": 72,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/ant_man_and_the_wasp_quantumania",
-        "checkedAt": "2026-10-19T02:37:02.615Z"
+        "checkedAt": "2026-12-18T11:12:18.952Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/ant_man_and_the_wasp_quantumania"
     },
@@ -1213,9 +1345,10 @@
         "liked": 40785,
         "notLiked": 3426,
         "percent": 92,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/guardians_of_the_galaxy_vol_3",
-        "checkedAt": "2026-10-19T02:37:03.338Z"
+        "checkedAt": "2026-12-18T11:12:19.401Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/guardians_of_the_galaxy_vol_3"
     },
@@ -1271,9 +1404,10 @@
         "liked": 2200,
         "notLiked": 2955,
         "percent": 43,
+        "bandedRatingCount": "5,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/secret_invasion/s01",
-        "checkedAt": "2026-10-19T02:37:04.190Z"
+        "checkedAt": "2026-12-18T11:12:19.408Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/secret_invasion/s01"
     },
@@ -1324,10 +1458,11 @@
         "source": "Rotten Tomatoes",
         "liked": 223,
         "notLiked": 72,
-        "percent": 76,
+        "percent": 75,
+        "bandedRatingCount": "250+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/i_am_groot/s02",
-        "checkedAt": "2026-10-19T02:37:03.983Z"
+        "checkedAt": "2026-12-18T11:12:20.120Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/i_am_groot/s02"
     },
@@ -1383,9 +1518,10 @@
         "liked": 4957,
         "notLiked": 1014,
         "percent": 83,
+        "bandedRatingCount": "5,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/loki/s02",
-        "checkedAt": "2026-10-19T02:37:04.591Z"
+        "checkedAt": "2026-12-18T11:12:19.631Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/loki/s02"
     },
@@ -1402,9 +1538,10 @@
         "liked": 14818,
         "notLiked": 9014,
         "percent": 62,
+        "bandedRatingCount": "10,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/the_marvels",
-        "checkedAt": "2026-10-19T02:37:04.439Z"
+        "checkedAt": "2026-12-18T11:12:19.919Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/the_marvels"
     },
@@ -1477,10 +1614,11 @@
         "source": "Rotten Tomatoes",
         "liked": 782,
         "notLiked": 488,
-        "percent": 62,
+        "percent": 61,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/what_if_/s02",
-        "checkedAt": "2026-10-19T02:37:31.042Z"
+        "checkedAt": "2026-12-18T11:12:20.797Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/what_if_/s02"
     },
@@ -1530,9 +1668,10 @@
         "liked": 1987,
         "notLiked": 1519,
         "percent": 57,
+        "bandedRatingCount": "2,500+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/echo/s01",
-        "checkedAt": "2026-10-19T02:37:06.441Z"
+        "checkedAt": "2026-12-18T11:12:21.139Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/echo/s01"
     },
@@ -1614,9 +1753,10 @@
         "liked": 1443,
         "notLiked": 136,
         "percent": 91,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/x_men_97/s01",
-        "checkedAt": "2026-10-19T02:37:05.536Z"
+        "checkedAt": "2026-12-18T11:12:21.531Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/x_men_97/s01"
     },
@@ -1633,9 +1773,10 @@
         "liked": 64515,
         "notLiked": 6097,
         "percent": 91,
+        "bandedRatingCount": "50,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/deadpool_and_wolverine",
-        "checkedAt": "2026-10-19T02:37:06.006Z"
+        "checkedAt": "2026-12-18T11:12:21.202Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/deadpool_and_wolverine"
     },
@@ -1709,9 +1850,10 @@
         "liked": 6185,
         "notLiked": 1392,
         "percent": 82,
+        "bandedRatingCount": "5,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/agatha_all_along/s01",
-        "checkedAt": "2026-10-19T02:37:05.823Z"
+        "checkedAt": "2026-12-18T11:12:22.085Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/agatha_all_along/s01"
     },
@@ -1781,9 +1923,10 @@
         "liked": 313,
         "notLiked": 647,
         "percent": 33,
+        "bandedRatingCount": "500+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/what_if_/s03",
-        "checkedAt": "2026-10-19T02:37:31.384Z"
+        "checkedAt": "2026-12-18T11:12:21.540Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/what_if_/s03"
     },
@@ -1865,9 +2008,10 @@
         "liked": 1377,
         "notLiked": 828,
         "percent": 62,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/your_friendly_neighborhood_spider_man/s01",
-        "checkedAt": "2026-10-19T02:37:07.627Z"
+        "checkedAt": "2026-12-18T11:12:22.510Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/your_friendly_neighborhood_spider_man/s01"
     },
@@ -1884,9 +2028,10 @@
         "liked": 24142,
         "notLiked": 11413,
         "percent": 68,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/captain_america_brave_new_world",
-        "checkedAt": "2026-10-19T02:37:06.481Z"
+        "checkedAt": "2026-12-18T11:12:22.070Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/captain_america_brave_new_world"
     },
@@ -1960,9 +2105,10 @@
         "liked": 3169,
         "notLiked": 866,
         "percent": 79,
+        "bandedRatingCount": "2,500+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/daredevil_born_again/s01",
-        "checkedAt": "2026-10-19T02:37:06.858Z"
+        "checkedAt": "2026-12-18T11:12:23.569Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/daredevil_born_again/s01"
     },
@@ -1979,9 +2125,10 @@
         "liked": 35011,
         "notLiked": 3895,
         "percent": 90,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/thunderbolts",
-        "checkedAt": "2026-10-19T02:37:06.821Z"
+        "checkedAt": "2026-12-18T11:12:22.613Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/thunderbolts"
     },
@@ -2037,9 +2184,10 @@
         "liked": 3602,
         "notLiked": 4252,
         "percent": 46,
+        "bandedRatingCount": "5,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/ironheart/s01",
-        "checkedAt": "2026-10-19T02:37:07.222Z"
+        "checkedAt": "2026-12-18T11:12:22.843Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/ironheart/s01"
     },
@@ -2056,9 +2204,10 @@
         "liked": 37452,
         "notLiked": 6745,
         "percent": 85,
+        "bandedRatingCount": "25,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/the_fantastic_four_first_steps",
-        "checkedAt": "2026-10-19T02:37:07.426Z"
+        "checkedAt": "2026-12-18T11:12:22.966Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/m/the_fantastic_four_first_steps"
     },
@@ -2101,10 +2250,11 @@
         "source": "Rotten Tomatoes",
         "liked": 257,
         "notLiked": 250,
-        "percent": 51,
+        "percent": 50,
+        "bandedRatingCount": "500+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/eyes_of_wakanda/s01",
-        "checkedAt": "2026-10-19T02:37:08.276Z"
+        "checkedAt": "2026-12-18T11:12:23.613Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/eyes_of_wakanda/s01"
     },
@@ -2147,10 +2297,11 @@
         "source": "Rotten Tomatoes",
         "liked": 776,
         "notLiked": 390,
-        "percent": 67,
+        "percent": 66,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/marvel_zombies/s01",
-        "checkedAt": "2026-10-19T02:37:08.676Z"
+        "checkedAt": "2026-12-18T11:12:23.740Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/marvel_zombies/s01"
     },
@@ -2218,9 +2369,10 @@
         "liked": 1747,
         "notLiked": 266,
         "percent": 87,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/wonder_man/s01",
-        "checkedAt": "2026-10-19T02:37:09.222Z"
+        "checkedAt": "2026-12-18T11:12:24.782Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/wonder_man/s01"
     },
@@ -2288,9 +2440,10 @@
         "liked": 1049,
         "notLiked": 183,
         "percent": 85,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/daredevil_born_again/s02",
-        "checkedAt": "2026-10-19T02:37:08.614Z"
+        "checkedAt": "2026-12-18T11:12:24.850Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/daredevil_born_again/s02"
     },
@@ -2309,9 +2462,10 @@
         "liked": 1273,
         "notLiked": 356,
         "percent": 78,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/the_punisher_one_last_kill",
-        "checkedAt": "2026-10-19T02:37:09.042Z"
+        "checkedAt": "2026-12-18T11:12:24.069Z"
       }
     },
     {
@@ -2386,9 +2540,10 @@
         "liked": 359,
         "notLiked": 113,
         "percent": 76,
+        "bandedRatingCount": "250+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/x_men_97/s02",
-        "checkedAt": "2026-10-19T02:37:09.985Z"
+        "checkedAt": "2026-12-18T11:12:25.282Z"
       },
       "releaseDateSource": "https://www.rottentomatoes.com/tv/x_men_97/s02"
     },
@@ -2405,9 +2560,10 @@
         "liked": 52824,
         "notLiked": 2506,
         "percent": 95,
+        "bandedRatingCount": "50,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day",
-        "checkedAt": "2026-10-19T02:37:10.104Z"
+        "checkedAt": "2026-12-18T11:12:25.138Z"
       }
     },
     {
@@ -2484,9 +2640,10 @@
         "liked": 343,
         "notLiked": 63,
         "percent": 84,
+        "bandedRatingCount": "1,000+ Ratings",
         "population": "All Audience",
         "url": "https://www.rottentomatoes.com/tv/visionquest/s01",
-        "checkedAt": "2026-10-19T02:37:09.497Z"
+        "checkedAt": "2026-12-18T11:12:25.363Z"
       }
     },
     {
@@ -2497,7 +2654,15 @@
       "optional": false,
       "poster": "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_crd_03.webp",
       "kind": "movie",
-      "posterSource": "https://www.marvel.com/movies/avengers-doomsday"
+      "posterSource": "https://www.marvel.com/movies/avengers-doomsday",
+      "audience": {
+        "source": "Rotten Tomatoes",
+        "percent": 81,
+        "bandedRatingCount": "25,000+ Ratings",
+        "population": "All Audience",
+        "url": "https://www.rottentomatoes.com/m/avengers_doomsday",
+        "checkedAt": "2026-12-18T11:12:25.189Z"
+      }
     },
     {
       "id": "p6-08",

@@ -1203,16 +1203,29 @@
       wrapper.className = "community";
       const score = document.createElement("span");
       score.className = "community-score";
-      for (const [field, sign, color, description] of [["notLiked", "−", "negative", "audience ratings not liked"], ["liked", "+", "positive", "audience ratings liked"]]) {
-        const count = item.audience?.[field];
-        const verified = Number.isSafeInteger(count) && count >= 0;
-        const total = document.createElement("span");
-        total.className = "community-" + color;
-        total.textContent = sign + (verified ? count.toLocaleString() : " N/A");
-        total.setAttribute("aria-label", verified ? count + " " + description : description + " unavailable");
-        score.appendChild(total);
+      const hasCounts = [item.audience?.notLiked, item.audience?.liked].every(n => Number.isSafeInteger(n) && n >= 0);
+      const hasPercent = Number.isFinite(item.audience?.percent);
+      if (hasCounts || !hasPercent) {
+        for (const [field, sign, color, description] of [["notLiked", "−", "negative", "audience ratings not liked"], ["liked", "+", "positive", "audience ratings liked"]]) {
+          const count = item.audience?.[field];
+          const verified = Number.isSafeInteger(count) && count >= 0;
+          const total = document.createElement("span");
+          total.className = "community-" + color;
+          total.textContent = sign + (verified ? count.toLocaleString() : " N/A");
+          total.setAttribute("aria-label", verified ? count + " " + description : description + " unavailable");
+          score.appendChild(total);
+        }
+      } else {
+        const pct = document.createElement("span");
+        pct.className = "community-positive";
+        pct.textContent = item.audience.percent + "%";
+        pct.setAttribute("aria-label", item.audience.percent + "% audience score");
+        score.appendChild(pct);
       }
-      if (item.audience?.checkedAt) wrapper.title = "All Audience ratings · snapshot " + item.audience.checkedAt.slice(0, 10);
+      if (item.audience?.checkedAt) {
+        const band = item.audience.bandedRatingCount ? " · " + item.audience.bandedRatingCount : "";
+        wrapper.title = "All Audience ratings" + band + " · snapshot " + item.audience.checkedAt.slice(0, 10);
+      }
       wrapper.appendChild(score);
       return wrapper;
     }
