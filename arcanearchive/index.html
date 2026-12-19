@@ -44,6 +44,98 @@
     button, input { font: inherit; }
     button, a, input[type="checkbox"] { -webkit-tap-highlight-color: transparent; }
 
+    /* ---------- LoL / Arcane Keyframes ---------- */
+    @keyframes hex-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes hex-spin-rev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes hex-pulse {
+      0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 6px rgba(10, 200, 185, 0.35)); }
+      50% { opacity: 0.85; filter: drop-shadow(0 0 16px rgba(77, 243, 227, 0.75)); }
+    }
+
+    @keyframes sheen-sweep {
+      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+    }
+
+    @keyframes rune-shockwave {
+      0% {
+        transform: rotate(45deg) scale(0.85);
+        opacity: 0.95;
+        box-shadow: 0 0 0 0 rgba(77, 243, 227, 0.9), inset 0 0 12px rgba(200, 170, 110, 0.8);
+      }
+      100% {
+        transform: rotate(45deg) scale(2.15);
+        opacity: 0;
+        box-shadow: 0 0 18px 4px rgba(77, 243, 227, 0), inset 0 0 0 rgba(200, 170, 110, 0);
+      }
+    }
+
+    @keyframes rune-lock {
+      0% { transform: rotate(45deg) scale(0.75); }
+      45% { transform: rotate(45deg) scale(1.22); }
+      100% { transform: rotate(45deg) scale(1); }
+    }
+
+    @keyframes check-draw {
+      from { stroke-dashoffset: 22; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes card-hex-surge {
+      0% {
+        border-color: var(--lol-gold-bright);
+        box-shadow: 0 0 0 1px rgba(77, 243, 227, 0.8), 0 0 28px rgba(10, 200, 185, 0.45);
+      }
+      100% {
+        border-color: rgba(10, 200, 185, 0.55);
+        box-shadow: 0 0 0 0 rgba(77, 243, 227, 0), 0 0 0 rgba(10, 200, 185, 0);
+      }
+    }
+
+    @keyframes triptych-reveal {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        clip-path: inset(0 0 18% 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    @keyframes act-rule-draw {
+      0% { transform: scaleX(0); opacity: 0.2; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes spotlight-scan {
+      0% { box-shadow: inset 3px 0 0 var(--lol-hex-glow), 0 0 24px rgba(77, 243, 227, 0.32); }
+      100% { box-shadow: inset 3px 0 0 var(--lol-hex-glow), 0 0 0 rgba(77, 243, 227, 0); }
+    }
+
+    @keyframes poster-float {
+      0%, 100% { transform: rotate(1.5deg) translateY(0px); }
+      50% { transform: rotate(1.1deg) translateY(-5px); }
+    }
+
+    @keyframes shimmer-glitch {
+      0%, 92%, 100% { filter: drop-shadow(0 6px 28px rgba(0, 0, 0, 0.85)); }
+      93% { filter: drop-shadow(-3px 0 0 rgba(255, 46, 147, 0.75)) drop-shadow(3px 0 0 rgba(77, 243, 227, 0.75)) drop-shadow(0 6px 28px rgba(0, 0, 0, 0.85)); }
+      95% { filter: drop-shadow(2px 0 0 rgba(255, 46, 147, 0.55)) drop-shadow(-2px 0 0 rgba(77, 243, 227, 0.55)) drop-shadow(0 6px 28px rgba(0, 0, 0, 0.85)); }
+      97% { filter: drop-shadow(0 6px 28px rgba(0, 0, 0, 0.85)); }
+    }
+
     /* ---------- LoL Client Top Header ---------- */
     .client-bar {
       position: sticky;
@@ -117,7 +209,10 @@
       right: 10px;
       bottom: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--lol-gold), transparent);
+      background: linear-gradient(90deg, transparent, var(--lol-gold-bright), var(--lol-gold), transparent);
+      box-shadow: 0 0 10px rgba(200, 170, 110, 0.65);
+      transform-origin: center;
+      animation: act-rule-draw 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .client-right {
@@ -138,6 +233,16 @@
       width: 40px;
       height: 40px;
       transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .hex-ring-orbit {
+      fill: none;
+      stroke: rgba(200, 170, 110, 0.35);
+      stroke-width: 1;
+      stroke-dasharray: 4 5;
+      transform-origin: 20px 20px;
+      animation: hex-spin 22s linear infinite;
     }
 
     .hex-ring-track {
@@ -151,7 +256,8 @@
       stroke: var(--lol-hex-glow);
       stroke-width: 3;
       stroke-linecap: round;
-      transition: stroke-dashoffset 0.3s ease;
+      filter: drop-shadow(0 0 5px rgba(77, 243, 227, 0.55));
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .hex-ring-text {
@@ -190,6 +296,67 @@
       border-bottom: 1px solid var(--lol-gold-dim);
       overflow: hidden;
       background: var(--lol-bg);
+    }
+
+    .arcane-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.06;
+      background-image: radial-gradient(rgba(240, 230, 210, 0.7) 0.75px, transparent 0.75px);
+      background-size: 6px 6px;
+      mix-blend-mode: overlay;
+    }
+
+    .hero-anamorphic {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      top: 52%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 5%, rgba(10, 200, 185, 0.45) 30%, rgba(240, 230, 210, 0.8) 50%, rgba(255, 46, 147, 0.35) 72%, transparent 95%);
+      filter: blur(2px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 1;
+      animation: hex-pulse 5.5s ease-in-out infinite;
+    }
+
+    .hexcore-astrolabe {
+      position: absolute;
+      right: -4%;
+      top: 50%;
+      width: 600px;
+      height: 600px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+    }
+
+    .hexcore-astrolabe .ring-outer {
+      transform-origin: 200px 200px;
+      animation: hex-spin 64s linear infinite;
+    }
+
+    .hexcore-astrolabe .ring-mid {
+      transform-origin: 200px 200px;
+      animation: hex-spin-rev 42s linear infinite;
+    }
+
+    .hexcore-astrolabe .ring-core {
+      transform-origin: 200px 200px;
+      animation: hex-pulse 4.5s ease-in-out infinite;
+    }
+
+    .hex-motes-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .hero-backdrop {
@@ -241,6 +408,7 @@
       height: auto;
       margin: 0;
       filter: drop-shadow(0 6px 28px rgba(0, 0, 0, 0.85));
+      animation: shimmer-glitch 9s ease-in-out infinite;
     }
 
     .hero-sub {
@@ -252,15 +420,22 @@
     }
 
     .next-spotlight {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 18px;
-      padding: 14px 18px;
-      background: rgba(9, 20, 40, 0.82);
+      padding: 14px 20px;
+      background: linear-gradient(135deg, rgba(9, 20, 40, 0.9) 0%, rgba(1, 10, 19, 0.94) 100%);
       border: 1px solid var(--lol-gold-dim);
       border-left: 3px solid var(--lol-hex-glow);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
       backdrop-filter: blur(8px);
+    }
+
+    .next-spotlight.is-updating {
+      animation: spotlight-scan 0.65s ease-out;
     }
 
     .next-spot-label {
@@ -285,19 +460,43 @@
     }
 
     .next-spot-btn {
-      padding: 8px 14px;
-      border: 1px solid var(--lol-hex);
-      background: rgba(10, 200, 185, 0.14);
+      position: relative;
+      overflow: hidden;
+      padding: 10px 20px;
+      border: 1.5px solid var(--lol-hex);
+      background: linear-gradient(180deg, rgba(10, 200, 185, 0.28) 0%, rgba(3, 151, 171, 0.16) 100%);
       color: var(--lol-hex-glow);
-      font: 700 11px/1 "JetBrains Mono", monospace;
-      letter-spacing: 0.1em;
+      font: 700 11px/1 "Cinzel", serif;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      box-shadow: inset 0 0 12px rgba(77, 243, 227, 0.22), 0 0 14px rgba(10, 200, 185, 0.2);
       cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .next-spot-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(240, 230, 210, 0.45), transparent);
+      transform: translateX(-140%) skewX(-24deg);
+      pointer-events: none;
+    }
+
+    .next-spot-btn:hover:not(:disabled)::after {
+      animation: sheen-sweep 0.65s ease;
     }
 
     .next-spot-btn:hover:not(:disabled) {
       background: var(--lol-hex);
       color: #010a13;
+      box-shadow: 0 0 18px rgba(77, 243, 227, 0.55);
+    }
+
+    .next-spot-btn:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     .next-spot-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -322,12 +521,14 @@
     .champ-medallion img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .hero-poster-cutout {
+      position: relative;
       aspect-ratio: 2 / 3;
       border: 1px solid var(--lol-gold);
       padding: 4px;
       background: rgba(1, 10, 19, 0.85);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 24px rgba(10, 200, 185, 0.14);
       transform: rotate(1.5deg);
+      animation: poster-float 7s ease-in-out infinite;
     }
 
     .hero-poster-cutout img {
@@ -378,18 +579,29 @@
       border-radius: 50%;
       border: 1.5px solid var(--lol-gold-dark);
       background: var(--lol-navy);
-      overflow: hidden;
+      overflow: visible;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, box-shadow 0.2s ease;
     }
 
     .champ-filter-btn img {
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       object-fit: cover;
       display: block;
       filter: grayscale(35%);
       transition: filter 0.15s ease;
+    }
+
+    .champ-filter-btn.is-active::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--lol-hex-glow);
+      pointer-events: none;
+      animation: hex-spin 10s linear infinite;
     }
 
     .champ-filter-btn:hover {
@@ -421,6 +633,7 @@
     .act-section:last-child { margin-bottom: 0; }
 
     .act-heading {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -428,7 +641,18 @@
       gap: 12px;
       padding-bottom: 10px;
       margin-bottom: 18px;
-      border-bottom: 1px solid rgba(200, 170, 110, 0.22);
+    }
+
+    .act-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--lol-gold-dim), rgba(200, 170, 110, 0.22) 65%, transparent);
+      transform-origin: left;
+      animation: act-rule-draw 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .act-heading h2 {
@@ -473,28 +697,100 @@
     .act-batch-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .triptych {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       align-items: stretch;
     }
 
+    /* Runes Reforged Energy Conduit linking the 3 chapters of an Act */
+    .act-conduit {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      top: 96px;
+      height: 2px;
+      background: rgba(120, 90, 40, 0.28);
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .act-conduit-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--lol-gold), var(--lol-hex-glow), var(--lol-gold-bright));
+      box-shadow: 0 0 12px rgba(77, 243, 227, 0.85);
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     .chapter {
       position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, rgba(10, 20, 40, 0.55) 0%, rgba(1, 10, 19, 0.85) 100%);
-      border: 1px solid rgba(120, 90, 40, 0.45);
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      background: linear-gradient(180deg, rgba(10, 20, 40, 0.72) 0%, rgba(1, 10, 19, 0.92) 100%);
+      border: 1px solid rgba(120, 90, 40, 0.52);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      transition: border-color 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+      animation: triptych-reveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .chapter[data-shimmer="true"]:hover {
+      border-color: var(--shimmer);
+      box-shadow: -3px 0 18px rgba(255, 46, 147, 0.26), 3px 0 18px rgba(77, 243, 227, 0.24);
+    }
+
+    .chapter:nth-child(2) { animation-delay: 65ms; }
+    .chapter:nth-child(3) { animation-delay: 130ms; }
+
+    .chapter::before,
+    .chapter::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .chapter::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--lol-gold-bright);
+      border-left: 2px solid var(--lol-gold-bright);
+      transform: translate(-3px, -3px);
+    }
+
+    .chapter::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--lol-gold-bright);
+      border-right: 2px solid var(--lol-gold-bright);
+      transform: translate(3px, 3px);
     }
 
     .chapter:hover {
       border-color: var(--lol-gold);
       transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 16px rgba(200, 170, 110, 0.14);
+    }
+
+    .chapter:hover::before,
+    .chapter:hover::after {
+      opacity: 1;
+      transform: translate(0, 0);
     }
 
     .chapter.done {
       border-color: rgba(10, 200, 185, 0.55);
+    }
+
+    .chapter.is-igniting {
+      animation: card-hex-surge 0.8s ease-out;
     }
 
     .chapter-still {
@@ -502,6 +798,21 @@
       aspect-ratio: 16 / 9;
       overflow: hidden;
       background: #04080f;
+    }
+
+    .chapter-still::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(77, 243, 227, 0.35), rgba(240, 230, 210, 0.3), transparent);
+      transform: translateX(-140%) skewX(-24deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .chapter.is-igniting .chapter-still::before {
+      animation: sheen-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .chapter-still img.still-photo {
@@ -551,18 +862,37 @@
       transform: rotate(45deg);
       cursor: pointer;
       padding: 0;
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .rune-toggle::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border: 1.5px solid var(--lol-hex-glow);
+      opacity: 0;
+      pointer-events: none;
+      transform: rotate(0deg) scale(1);
     }
 
     .rune-toggle:hover:not(:disabled) {
       border-color: var(--lol-hex-glow);
       box-shadow: 0 0 12px rgba(77, 243, 227, 0.45);
+      transform: rotate(45deg) scale(1.08);
     }
 
     .rune-toggle[aria-pressed="true"] {
       background: var(--lol-hex);
       border-color: var(--lol-hex-glow);
       box-shadow: 0 0 16px rgba(77, 243, 227, 0.65);
+    }
+
+    .rune-toggle.is-igniting {
+      animation: rune-lock 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rune-toggle.is-igniting::after {
+      animation: rune-shockwave 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .rune-toggle svg {
@@ -572,10 +902,17 @@
       opacity: 0;
       stroke: #010a13;
       stroke-width: 3;
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
       fill: none;
+      transition: opacity 0.12s ease;
     }
 
-    .rune-toggle[aria-pressed="true"] svg { opacity: 1; }
+    .rune-toggle[aria-pressed="true"] svg {
+      opacity: 1;
+      stroke-dashoffset: 0;
+      animation: check-draw 0.24s ease-out;
+    }
     .rune-toggle:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .chapter-still-footer {
@@ -716,6 +1053,7 @@
     .doc-part-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .part-diamond {
+      position: relative;
       flex: 0 0 auto;
       width: 18px;
       height: 18px;
@@ -724,13 +1062,17 @@
       border: 1.5px solid var(--lol-gold);
       background: rgba(1, 10, 19, 0.9);
       transform: rotate(45deg);
-      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
 
     .doc-part-btn[aria-pressed="true"] .part-diamond {
       background: var(--lol-hex);
       border-color: var(--lol-hex-glow);
       box-shadow: 0 0 10px rgba(77, 243, 227, 0.55);
+    }
+
+    .doc-part-btn.is-igniting .part-diamond {
+      animation: rune-lock 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .part-diamond svg {
@@ -740,10 +1082,16 @@
       opacity: 0;
       stroke: #010a13;
       stroke-width: 3.2;
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
       fill: none;
     }
 
-    .doc-part-btn[aria-pressed="true"] .part-diamond svg { opacity: 1; }
+    .doc-part-btn[aria-pressed="true"] .part-diamond svg {
+      opacity: 1;
+      stroke-dashoffset: 0;
+      animation: check-draw 0.22s ease-out;
+    }
 
     .part-num {
       font: 700 10.5px/1 "JetBrains Mono", monospace;
@@ -775,8 +1123,18 @@
     footer a { color: var(--lol-gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
+    .vfx-burst-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
     @media (max-width: 1024px) {
       .triptych { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .act-conduit { display: none; }
       .hero-inner { grid-template-columns: minmax(0, 1fr) 160px; }
     }
 
@@ -823,7 +1181,19 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .chapter, .chapter-still img.still-photo, .hex-ring-fill { transition: none; }
+      .chapter, .chapter-still img.still-photo, .hex-ring-fill,
+      .next-spot-btn, .champ-filter-btn, .rune-toggle, .part-diamond { transition: none; }
+      .hex-ring-orbit, .hexcore-astrolabe .ring-outer, .hexcore-astrolabe .ring-mid,
+      .hexcore-astrolabe .ring-core, .hero-logo, .hero-poster-cutout,
+      .champ-filter-btn.is-active::after, .chapter, .act-heading::after,
+      .tab-btn.is-active::after, .rune-toggle.is-igniting, .rune-toggle.is-igniting::after,
+      .chapter.is-igniting, .chapter.is-igniting .chapter-still::before,
+      .next-spotlight.is-updating, .next-spot-btn:hover:not(:disabled)::after,
+      .doc-part-btn.is-igniting .part-diamond, .rune-toggle[aria-pressed="true"] svg,
+      .doc-part-btn[aria-pressed="true"] .part-diamond svg {
+        animation: none !important;
+      }
+      .hex-motes-canvas, .vfx-burst-canvas, .hero-anamorphic { display: none; }
     }
   </style>
 </head>
@@ -844,6 +1214,7 @@
       <div class="client-right">
         <div class="hex-ring" aria-label="Watch progress">
           <svg class="hex-ring-svg" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="hex-ring-orbit" cx="20" cy="20" r="19"/>
             <circle class="hex-ring-track" cx="20" cy="20" r="16"/>
             <circle class="hex-ring-fill" id="ringFill" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
           </svg>
@@ -860,6 +1231,28 @@
   <section class="hero-stage" aria-labelledby="hero-title">
     <img class="hero-backdrop" id="heroBackdrop" src="https://static.tvmaze.com/uploads/images/original_untouched/373/933222.jpg" alt="" referrerpolicy="no-referrer">
     <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="arcane-grain" aria-hidden="true"></div>
+    <div class="hero-anamorphic" aria-hidden="true"></div>
+    <svg class="hexcore-astrolabe" viewBox="0 0 400 400" aria-hidden="true">
+      <g class="ring-outer" fill="none" stroke="#c8aa6e">
+        <circle cx="200" cy="200" r="182" stroke-width="1" stroke-dasharray="18 10 4 10" opacity="0.65"/>
+        <circle cx="200" cy="200" r="166" stroke-width="0.75" opacity="0.35"/>
+        <polygon points="200,18 206,30 194,30" fill="#c8aa6e" opacity="0.75"/>
+        <polygon points="200,382 206,370 194,370" fill="#c8aa6e" opacity="0.75"/>
+        <polygon points="18,200 30,194 30,206" fill="#c8aa6e" opacity="0.75"/>
+        <polygon points="382,200 370,194 370,206" fill="#c8aa6e" opacity="0.75"/>
+      </g>
+      <g class="ring-mid" fill="none" stroke="#0ac8b9">
+        <circle cx="200" cy="200" r="134" stroke-width="1.25" stroke-dasharray="42 16 10 16" opacity="0.75"/>
+        <polygon points="200,72 311,136 311,264 200,328 89,264 89,136" stroke-width="0.9" opacity="0.45"/>
+      </g>
+      <g class="ring-core" fill="none" stroke="#4df3e3">
+        <circle cx="200" cy="200" r="68" stroke-width="1.5" stroke-dasharray="12 8" opacity="0.8"/>
+        <polygon points="200,148 252,200 200,252 148,200" stroke-width="1.4" opacity="0.9"/>
+        <circle cx="200" cy="200" r="18" fill="rgba(77, 243, 227, 0.14)" stroke-width="1.2"/>
+      </g>
+    </svg>
+    <canvas class="hex-motes-canvas" id="hexMotes" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div>
         <div class="hero-kicker">RUNETERRA · PILTOVER &amp; ZAUN</div>
@@ -900,6 +1293,7 @@
     <span>ARCANE ARCHIVE · LEAGUE OF LEGENDS × FORTICHE WATCH LOG</span>
     <span>Stills: <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a> (CC BY-SA) · Champions: Riot Data Dragon · <a href="/">OccasionalSites</a></span>
   </footer>
+  <canvas class="vfx-burst-canvas" id="vfxBurst" aria-hidden="true"></canvas>
 
   <script>
     const DB_URL = "/.netlify/functions/arcane-checklist";
@@ -915,6 +1309,7 @@
 
     let checklist = null;
     let progressAvailable = false;
+    let localPreviewMode = false;
     let activeSeason = "all";
     let activeChampion = null;
     let nextEpisodeId = null;
@@ -933,7 +1328,7 @@
     });
 
     document.getElementById("playNextBtn").addEventListener("click", () => {
-      if (nextEpisodeId && progressAvailable) toggleItem(nextEpisodeId, true);
+      if (nextEpisodeId && (progressAvailable || localPreviewMode)) toggleItem(nextEpisodeId, true);
     });
 
     async function loadChecklist() {
@@ -964,9 +1359,10 @@
             }))
           };
           progressAvailable = false;
+          localPreviewMode = true;
           renderRoster();
           renderChecklist();
-          setStatus("Static catalog preview · Connect Netlify to save progress", true);
+          setStatus("Local preview · Runes interactive (not saved to server)", true);
         } catch {
           document.getElementById("checklist").textContent = "Could not load the Arcane archive.";
           setStatus("Connection failed", true);
@@ -1007,17 +1403,146 @@
       return checklist.items.find(item => item.id === id) || checklist.items.flatMap(item => item.episodes || []).find(ep => ep.id === id);
     }
 
+    const vfxParticles = [];
+    let vfxRunning = false;
+
+    function fireHexBurst(x, y, isShimmer = false) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("vfxBurst");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      vfxParticles.push({ type: "hex", x, y, r: 8, maxR: 54, alpha: 0.95, shimmer: isShimmer });
+      vfxParticles.push({ type: "hex", x, y, r: 4, maxR: 36, alpha: 0.85, gold: true });
+
+      const count = 16;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 2.6 + Math.random() * 4.4;
+        const color = isShimmer && i % 3 === 0 ? "#ff2e93" : i % 2 === 0 ? "#4df3e3" : "#f0e6d2";
+        vfxParticles.push({
+          type: "shard",
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          len: 5 + Math.random() * 7,
+          alpha: 1,
+          color
+        });
+      }
+
+      if (vfxRunning) return;
+      vfxRunning = true;
+
+      function tick() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = vfxParticles.length - 1; i >= 0; i--) {
+          const p = vfxParticles[i];
+          if (p.type === "hex") {
+            p.r += (p.maxR - p.r) * 0.16;
+            p.alpha -= 0.042;
+            if (p.alpha <= 0.02) { vfxParticles.splice(i, 1); continue; }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) {
+              const a = (Math.PI / 3) * k - Math.PI / 6;
+              const px = Math.cos(a) * p.r;
+              const py = Math.sin(a) * p.r;
+              if (k === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = p.gold
+              ? `rgba(200, 170, 110, ${p.alpha})`
+              : p.shimmer
+                ? `rgba(255, 46, 147, ${p.alpha})`
+                : `rgba(77, 243, 227, ${p.alpha})`;
+            ctx.lineWidth = p.gold ? 1.5 : 2;
+            ctx.shadowColor = p.gold ? "#c8aa6e" : "#4df3e3";
+            ctx.shadowBlur = 12;
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.91;
+            p.vy *= 0.91;
+            p.alpha -= 0.048;
+            if (p.alpha <= 0.02) { vfxParticles.splice(i, 1); continue; }
+            const angle = Math.atan2(p.vy, p.vx);
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(angle);
+            ctx.globalAlpha = p.alpha;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = 2;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.moveTo(-p.len, 0);
+            ctx.lineTo(0, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        if (vfxParticles.length) requestAnimationFrame(tick);
+        else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          vfxRunning = false;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function triggerIgnition(id, delayMs = 0) {
+      const run = () => {
+        const toggle = document.querySelector(`[data-item-toggle="${cssEscape(id)}"]`);
+        const parent = checklist.items.find(item => item.id === id || item.episodes?.some(ep => ep.id === id));
+        const isShimmer = Boolean(parent && ((parent.champions || []).includes("Jinx") || (parent.season === 2 && parent.act === 2)));
+        if (toggle) {
+          const rect = toggle.getBoundingClientRect();
+          fireHexBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, isShimmer);
+          toggle.classList.remove("is-igniting");
+          void toggle.offsetWidth;
+          toggle.classList.add("is-igniting");
+          toggle.addEventListener("animationend", () => toggle.classList.remove("is-igniting"), { once: true });
+        }
+        if (parent) {
+          const card = document.querySelector(`[data-title-id="${cssEscape(parent.id)}"]`);
+          if (card) {
+            card.classList.remove("is-igniting");
+            void card.offsetWidth;
+            card.classList.add("is-igniting");
+            card.addEventListener("animationend", () => card.classList.remove("is-igniting"), { once: true });
+          }
+        }
+      };
+      if (delayMs > 0) setTimeout(run, delayMs);
+      else run();
+    }
+
     async function toggleItem(id, done) {
       const item = findEntry(id);
       const previous = item?.done;
-      if (!item || !progressAvailable) return;
+      if (!item || (!progressAvailable && !localPreviewMode)) return;
+
+      item.done = done;
+      syncItem(id);
+      if (done) triggerIgnition(id);
+      updateOverallProgress();
+
+      if (localPreviewMode) return;
 
       try {
         setStatus("Saving…");
-        item.done = done;
-        syncItem(id);
-        updateOverallProgress();
-
         const saveResponse = await fetch(DB_URL, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -1039,18 +1564,21 @@
     }
 
     async function toggleBatch(ids, done, button) {
-      if (!progressAvailable || !ids.length) return;
+      if ((!progressAvailable && !localPreviewMode) || !ids.length) return;
       const previous = ids.map(id => [id, findEntry(id)?.done]);
       if (button) button.disabled = true;
 
       try {
-        setStatus("Saving Act…");
-        ids.forEach(id => {
+        if (!localPreviewMode) setStatus("Saving Act…");
+        ids.forEach((id, idx) => {
           const entry = findEntry(id);
           if (entry) entry.done = done;
           syncItem(id);
+          if (done) triggerIgnition(id, idx * 85);
         });
         updateOverallProgress();
+
+        if (localPreviewMode) return;
 
         const response = await fetch(DB_URL, {
           method: "PUT",
@@ -1133,7 +1661,7 @@
         const batchBtn = document.createElement("button");
         batchBtn.type = "button";
         batchBtn.className = "act-batch-btn";
-        batchBtn.disabled = !progressAvailable;
+        batchBtn.disabled = !progressAvailable && !localPreviewMode;
         batchBtn.textContent = group.items.every(i => i.done)
           ? (isDocGroup ? "Clear All" : "Clear Act")
           : (isDocGroup ? "Mark All" : "Mark Act");
@@ -1144,6 +1672,15 @@
 
         const grid = document.createElement("div");
         grid.className = "triptych";
+        if (!isDocGroup && group.items.length > 1) {
+          const conduit = document.createElement("div");
+          conduit.className = "act-conduit";
+          conduit.setAttribute("aria-hidden", "true");
+          const conduitFill = document.createElement("div");
+          conduitFill.className = "act-conduit-fill";
+          conduit.appendChild(conduitFill);
+          grid.appendChild(conduit);
+        }
         group.items.forEach(item => grid.appendChild(item.episodes ? createDocPanel(item) : createChapter(item)));
 
         section.append(heading, grid);
@@ -1227,7 +1764,7 @@
         btn.type = "button";
         btn.className = "doc-part-btn";
         btn.dataset.itemToggle = ep.id;
-        btn.disabled = !progressAvailable;
+        btn.disabled = !progressAvailable && !localPreviewMode;
         btn.setAttribute("aria-pressed", String(Boolean(ep.done)));
         btn.innerHTML = `
           <span class="part-diamond" aria-hidden="true">
@@ -1250,6 +1787,9 @@
     function createChapter(item) {
       const card = document.createElement("article");
       card.dataset.titleId = item.id;
+      if ((item.champions || []).includes("Jinx") || (item.season === 2 && item.act === 2)) {
+        card.dataset.shimmer = "true";
+      }
       card.className = "chapter" + (item.done ? " done" : "");
 
       const still = document.createElement("div");
@@ -1287,7 +1827,7 @@
         toggle.type = "button";
         toggle.className = "rune-toggle";
         toggle.dataset.itemToggle = item.id;
-        toggle.disabled = !progressAvailable;
+        toggle.disabled = !progressAvailable && !localPreviewMode;
         toggle.setAttribute("aria-pressed", String(Boolean(item.done)));
         toggle.setAttribute("aria-label", `${item.done ? "Unmark" : "Mark"} ${item.title} as watched`);
         toggle.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3,8 6.5,11.5 13,4.5"/></svg>`;
@@ -1384,9 +1924,10 @@
       const percent = total ? Math.round((done / total) * 100) : 0;
       const circumference = 100.53;
 
-      document.getElementById("ringCount").textContent = progressAvailable ? `${done} / ${total}` : `0 / ${total}`;
-      document.getElementById("ringPercent").textContent = progressAvailable ? `${percent}% SYNCED` : "PREVIEW";
-      document.getElementById("ringFill").style.strokeDashoffset = progressAvailable
+      const interactive = progressAvailable || localPreviewMode;
+      document.getElementById("ringCount").textContent = interactive ? `${done} / ${total}` : `0 / ${total}`;
+      document.getElementById("ringPercent").textContent = progressAvailable ? `${percent}% SYNCED` : localPreviewMode ? `${percent}% PREVIEW` : "PREVIEW";
+      document.getElementById("ringFill").style.strokeDashoffset = interactive
         ? String(circumference - (circumference * (done / (total || 1))))
         : String(circumference);
 
@@ -1395,7 +1936,7 @@
         const items = checklist.items.filter(i => `${i.season}-${i.act}` === key && (!activeChampion || (i.champions || []).includes(activeChampion)));
         const isDocGroup = items.length && items.every(i => i.episodes);
         const countEl = section.querySelector(".act-count");
-        if (countEl && progressAvailable) {
+        if (countEl && interactive) {
           if (isDocGroup) {
             const allEps = items.flatMap(i => i.episodes);
             countEl.textContent = `${allEps.filter(e => e.done).length} / ${allEps.length} PARTS WATCHED`;
@@ -1403,23 +1944,29 @@
             countEl.textContent = `${items.filter(i => i.done).length} / ${items.length} WATCHED`;
           }
         }
+        const conduitFill = section.querySelector(".act-conduit-fill");
+        if (conduitFill && items.length > 1) {
+          const doneCount = items.filter(i => i.done).length;
+          conduitFill.style.width = `${Math.round((doneCount / items.length) * 100)}%`;
+        }
         const batchBtn = section.querySelector(".act-batch-btn");
-        if (batchBtn && progressAvailable) {
+        if (batchBtn && interactive) {
           batchBtn.textContent = items.every(i => i.done)
             ? (isDocGroup ? "Clear All" : "Clear Act")
             : (isDocGroup ? "Mark All" : "Mark Act");
         }
       });
 
-      const next = progressAvailable && checklist.items.find(item => !item.done && (!item.episodes || item.episodes.some(ep => !ep.done)));
+      const next = interactive && checklist.items.find(item => !item.done && (!item.episodes || item.episodes.some(ep => !ep.done)));
       const nextTitle = document.getElementById("nextTitle");
       const nextMeta = document.getElementById("nextMeta");
       const nextChamps = document.getElementById("nextChamps");
       const heroBackdrop = document.getElementById("heroBackdrop");
       const playNextBtn = document.getElementById("playNextBtn");
 
+      const previousNextId = nextEpisodeId;
       nextChamps.replaceChildren();
-      if (!progressAvailable) {
+      if (!interactive) {
         nextEpisodeId = null;
         nextTitle.textContent = "Welcome to Piltover & Zaun";
         nextMeta.textContent = "18 Episodes · 2 Seasons · 6 Acts";
@@ -1446,6 +1993,15 @@
         nextMeta.textContent = "Piltover & Zaun Archive Complete";
         playNextBtn.disabled = true;
       }
+
+      if (previousNextId && previousNextId !== nextEpisodeId) {
+        const spotlight = document.querySelector(".next-spotlight");
+        if (spotlight) {
+          spotlight.classList.remove("is-updating");
+          void spotlight.offsetWidth;
+          spotlight.classList.add("is-updating");
+        }
+      }
     }
 
     function setStatus(text, isError = false) {
@@ -1462,6 +2018,79 @@
       return window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
     }
 
+    function initHexMotes() {
+      const canvas = document.getElementById("hexMotes");
+      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const palette = [
+        "rgba(77, 243, 227, ",
+        "rgba(10, 200, 185, ",
+        "rgba(200, 170, 110, ",
+        "rgba(255, 46, 147, "
+      ];
+      let width = 0;
+      let height = 0;
+      const motes = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawn(randomY = false) {
+        const roll = Math.random();
+        const color = roll < 0.62 ? palette[0] : roll < 0.8 ? palette[1] : roll < 0.93 ? palette[2] : palette[3];
+        return {
+          x: Math.random() * (width || 1200),
+          y: randomY ? Math.random() * (height || 420) : (height || 420) + 12,
+          r: 0.9 + Math.random() * 1.9,
+          vy: -(0.18 + Math.random() * 0.42),
+          vx: (Math.random() - 0.5) * 0.22,
+          alpha: 0.25 + Math.random() * 0.55,
+          phase: Math.random() * Math.PI * 2,
+          color
+        };
+      }
+
+      resize();
+      for (let i = 0; i < 34; i++) motes.push(spawn(true));
+      window.addEventListener("resize", resize);
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(48, now - last) / 16.67;
+        last = now;
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.phase += 0.025 * dt;
+          m.x += (m.vx + Math.sin(m.phase) * 0.14) * dt;
+          m.y += m.vy * dt;
+          if (m.y < -12 || m.x < -20 || m.x > width + 20) {
+            motes[i] = spawn(false);
+            continue;
+          }
+          const pulse = m.alpha * (0.65 + 0.35 * Math.sin(m.phase * 1.7));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `${m.color}${pulse.toFixed(3)})`;
+          ctx.shadowColor = `${m.color}0.85)`;
+          ctx.shadowBlur = 8;
+          ctx.fill();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    initHexMotes();
     loadChecklist();
   </script>
 </body>
