@@ -1,17 +1,277 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A little workshop for messy text. Clean, convert, format and extract text privately in your browser."><title>TextFix</title><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="style.css"></head>
-<body><div class="paper"><header><a href="/" class="home" aria-label="OccasionalSites home">↖</a><a class="brand" href="./">TEXTFIX</a><button id="theme">Dark mode</button><button id="help">Help / shortcuts</button></header>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A fast, private studio for messy text. Clean, convert, format and extract text in your browser.">
+  <title>TextFix</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="frame-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <a href="/" class="back-link" aria-label="OccasionalSites home" title="All sites">
+          <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>
+        </a>
+        <a class="brand" href="./">
+          <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208ZM184,80v24a8,8,0,0,1-16,0V88H136v80h16a8,8,0,0,1,0,16H104a8,8,0,0,1,0-16h16V88H88v16a8,8,0,0,1-16,0V80a8,8,0,0,1,8-8h96A8,8,0,0,1,184,80Z"/>
+          </svg>
+          <span class="brand-name">TextFix</span>
+        </a>
+      </div>
 
-<div class="mobile-switch" aria-label="Workspace view"><button id="view-editor" aria-pressed="true">Edit text</button><button id="view-tools" aria-pressed="false">Tools (82)</button></div><main><aside><section class="intro"><h1>Your text toolkit.</h1><p>Choose a tool to clean up your text.</p></section>
-<div class="search"><label for="search">Find your tool</label><input id="search" type="search" placeholder="Try “spaces” or “uppercase”…"><span id="tool-count"></span></div>
-<nav id="categories" aria-label="Tool categories"></nav><div class="tool-section-heading"><h2 id="active-category">Everyday tools</h2><button id="tool-settings">Recipe options</button></div><dialog id="tool-dialog"><h2 id="tool-dialog-title">Tool options</h2><p id="tool-dialog-description"></p><div class="settings"><label>Indent size<select id="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></label><label>Separator<input id="separator" value=", " aria-describedby="separator-hint"></label><small id="separator-hint">Use \n for a line break or \t for a tab.</small><label>Prefix<input id="prefix" placeholder="e.g. • "></label><label>Suffix<input id="suffix" placeholder="e.g. ;"></label><label>Line filter<input id="filter" placeholder="Text to keep or remove"></label><label>Wrap width<input id="width" type="number" value="80" min="10" max="500"></label><label><input id="sensitive" type="checkbox"> Case-sensitive duplicates / filter</label></div><div class="row"><button id="apply-tool" class="primary">Apply tool</button><button id="close-tool">Close</button></div></dialog>
-<div id="tools"></div><details class="recipes"><summary>Combine tools into a recipe</summary><p>Queue tools in the order you need. One click, one undo.</p><ol id="recipe-list"></ol><div class="row"><button id="run-recipe">Run recipe</button><button id="clear-recipe">Reset</button></div><label><input type="checkbox" id="queue-mode"> Add clicked tools to recipe</label><button id="save-recipe">Save recipe locally</button><button id="load-recipe">Load saved recipe</button></details></aside>
-<section class="workspace" aria-label="Text workspace"><div class="editor-heading"><span>Your text</span><span class="tag">STAYS ON YOUR DEVICE</span></div><div class="toolbar"><button id="undo" disabled>↶ Undo</button><button id="redo" disabled>↷ Redo</button><button id="paste">Paste</button><button id="import">Open .txt</button><input id="file" type="file" accept=".txt,text/plain" hidden><button id="sample">Try sample</button><button id="fullscreen">Expand</button><button id="open-find">Find & replace</button></div>
-<label class="sr-only" for="editor">Text to edit</label><textarea id="editor" spellcheck="false" placeholder="Paste something a little messy…&#10;&#10;A paragraph, a list, some code.&#10;There’s a tool for that." aria-describedby="scope-note"></textarea><div class="counts" id="counts"></div><div class="editor-actions"><span id="scope-note">Editing all text · Select a passage to edit only that part.</span><button id="clear">Clear</button><button id="download">Download .txt</button><button id="copy" class="primary">Copy text ↗</button></div>
-<div id="status" role="status" aria-live="polite">Your text stays in this browser. No uploads.</div>
-<details class="panel" id="find-panel"><summary>Find & replace <span id="matches"></span></summary><div class="find-grid"><label>Find<input id="find"></label><label>Replace with<input id="replace"></label></div><div class="row"><label><input type="checkbox" id="match-case"> Match case</label><label><input type="checkbox" id="whole-word"> Whole word</label><label><input type="checkbox" id="regex"> Regex</label></div><div class="row"><button id="previous">Previous</button><button id="next">Next match</button><button id="replace-one">Replace match</button><button id="replace-all">Replace all</button></div></details>
-<details class="panel"><summary>Editor preferences</summary><div class="row"><label>Text size <select id="font-size"><option>14</option><option>16</option><option selected>18</option><option>20</option><option>24</option></select></label><label><input id="wrap" type="checkbox" checked> Word wrap</label><label><input id="spell" type="checkbox"> Spellcheck</label><label><input id="autosave" type="checkbox"> Save draft on this device</label><button id="forget">Delete saved draft</button></div></details>
-<details class="panel" id="inspect"><summary>Text insights & invisible characters</summary><pre id="insights"></pre><label><input type="checkbox" id="show-invisible"> Show invisible characters below</label><pre id="invisible"></pre></details>
-<details class="panel" id="compare"><summary>Before & after</summary><div class="comparison"><div><h3>BEFORE LAST CHANGE</h3><pre id="before"></pre></div><div><h3>CURRENT TEXT</h3><pre id="after"></pre></div></div></details>
-<footer>MADE FOR THE COPY. THE PASTE. THE ONE LAST FIX.<span>TextFix / OccasionalSites</span></footer></section></main></div>
-<dialog id="help-dialog"><h2>A little help</h2><p>Select text to transform only that part. With no selection, tools use the whole document. Line tools work best when you select complete lines.</p><p>Use the star beside a tool to favorite it. Turn on recipe mode to queue several transformations.</p><p>Ctrl / ⌘ + Z: undo<br>Ctrl / ⌘ + Shift + Z: redo<br>Ctrl / ⌘ + F: find<br>Escape: leave expanded view</p><p>Sentence and title case are mechanical conversions; review names and acronyms. Indentation tools preserve or normalize whitespace; they do not understand programming languages.</p><form method="dialog"><button>Back to the workshop</button></form></dialog><script src="transforms.js"></script><script src="app.js"></script></body></html>
+      <div class="topbar-search">
+        <label class="sr-only" for="search">Find a tool</label>
+        <svg class="search-icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+        <input id="search" type="search" placeholder="Find a tool… (Enter applies top match)">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-dot" title="All text stays in your browser">On-device</span>
+        <button id="theme" class="btn-frame" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>
+          <span>Dark</span>
+        </button>
+        <button id="help" class="btn-frame" type="button">
+          <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+          <span>Shortcuts</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-switch" aria-label="Workspace view">
+      <button id="view-editor" type="button" aria-pressed="true">Editor</button>
+      <button id="view-tools" type="button" aria-pressed="false">Tools (82)</button>
+    </div>
+
+    <div class="frame-body">
+      <aside class="sidebar" aria-label="Tool categories and recipes">
+        <div class="sidebar-group">
+          <div class="sidebar-heading">Categories</div>
+          <nav id="categories" class="nav-list" aria-label="Tool categories"></nav>
+        </div>
+
+        <details class="sidebar-recipes">
+          <summary>
+            <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
+            <span>Recipes</span>
+          </summary>
+          <p class="recipes-desc">Queue tools in order. One click, one undo.</p>
+          <ol id="recipe-list"></ol>
+          <div class="row">
+            <button id="run-recipe" class="btn-accent" type="button">Run</button>
+            <button id="clear-recipe" class="btn-outline" type="button">Reset</button>
+          </div>
+          <label class="check-row"><input type="checkbox" id="queue-mode"> Queue clicked tools</label>
+          <div class="row">
+            <button id="save-recipe" class="btn-outline" type="button">Save</button>
+            <button id="load-recipe" class="btn-outline" type="button">Load</button>
+          </div>
+        </details>
+      </aside>
+
+      <main class="sheet">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <h1 id="active-category">Everyday tools</h1>
+            <span id="tool-count" class="sheet-meta">82 tools</span>
+          </div>
+          <div class="sheet-actions">
+            <span class="stamp-badge" id="stamp-badge" aria-hidden="true"></span>
+            <button id="tool-settings" class="btn-outline" type="button">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg>
+              Options
+            </button>
+            <button id="download" class="btn-outline" type="button">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+              Export .txt
+            </button>
+            <button id="copy" class="primary" type="button">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>
+              Copy text
+            </button>
+          </div>
+        </div>
+
+        <div class="sheet-grid">
+          <section class="tool-pane" aria-label="Tools">
+            <div id="tools" class="tool-list"></div>
+          </section>
+
+          <section class="workspace" aria-label="Text workspace">
+            <div class="quick-fixes" id="quick-fixes" aria-label="Quick fixes">
+              <span class="qf-label">Quick fix</span>
+              <button type="button" data-quick="clean"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M225.79,22.21a8,8,0,0,0-11.31,0L138,98.69,113.31,74a16,16,0,0,0-22.62,0L30.06,134.63a16,16,0,0,0,0,22.63l68.68,68.68a16,16,0,0,0,22.63,0L182,165.31a16,16,0,0,0,0-22.62L157.31,118l76.48-76.49A8,8,0,0,0,225.79,22.21ZM110.06,214.63,41.37,145.94l32-32,68.69,68.69ZM170.69,154l-17.37,17.37L84.63,102.69,102,85.31Z"/></svg>Clean</button>
+              <button type="button" data-quick="paragraphs"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,40H96a64,64,0,0,0,0,128h40v40a8,8,0,0,0,16,0V56h24V208a8,8,0,0,0,16,0V56h16a8,8,0,0,0,0-16ZM136,152H96a48,48,0,0,1,0-96h40Z"/></svg>Paragraphs</button>
+              <button type="button" data-quick="one-line"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM85.66,77.66,120,43.31V96a8,8,0,0,0,16,0V43.31l34.34,34.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,77.66ZM170.34,178.34,136,212.69V160a8,8,0,0,0-16,0v52.69L85.66,178.34a8,8,0,0,0-11.32,11.32l48,48a8,8,0,0,0,11.32,0l48-48a8,8,0,0,0-11.32-11.32Z"/></svg>One line</button>
+              <button type="button" data-quick="title"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,56V88a8,8,0,0,1-16,0V64H136V192h24a8,8,0,0,1,0,16H96a8,8,0,0,1,0-16h24V64H64V88a8,8,0,0,1-16,0V56a8,8,0,0,1,8-8H200A8,8,0,0,1,208,56Z"/></svg>Title Case</button>
+              <button type="button" data-quick="dedupe"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>Dedupe</button>
+              <button type="button" data-quick="trim-lines"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M237.66,181.66a8,8,0,0,1-11.32,0L157.7,113l-21.06,21.06L205.3,202.7a8,8,0,0,1-11.32,11.32l-68.64-68.65-23,23a36,36,0,1,1-11.31-11.31l23-23L91,111.09a36,36,0,1,1,11.31-11.32l23,23,68.64-68.65a8,8,0,0,1,11.32,11.32L136.64,134.09l21.06,21.06,68.64-68.64a8,8,0,0,1,11.32,11.31ZM60,180a20,20,0,1,0,20,20A20,20,0,0,0,60,180ZM60,56A20,20,0,1,0,80,76,20,20,0,0,0,60,56Z"/></svg>Trim lines</button>
+              <button type="button" data-quick="json"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.3l-48-40a8,8,0,0,1,0-12.3l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.3l48-40a8,8,0,0,0,0-12.3ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg>Format JSON</button>
+            </div>
+
+            <div class="editor-box">
+              <div class="toolbar">
+                <button id="undo" type="button" disabled>
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,144a88.1,88.1,0,0,1-88,88H80a8,8,0,0,1,0-16h64a72,72,0,0,0,0-144H59.31l26.35,26.34a8,8,0,0,1-11.32,11.32l-40-40a8,8,0,0,1,0-11.32l40-40A8,8,0,0,1,85.66,29.66L59.31,56H144A88.1,88.1,0,0,1,232,144Z"/></svg>
+                  Undo
+                </button>
+                <button id="redo" type="button" disabled>
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M24,144a88.1,88.1,0,0,0,88,88h64a8,8,0,0,0,0-16H112a72,72,0,0,1,0-144h84.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40a8,8,0,0,0,0-11.32l-40-40a8,8,0,0,0-11.32,11.32L196.69,56H112A88.1,88.1,0,0,0,24,144Z"/></svg>
+                  Redo
+                </button>
+                <span class="toolbar-sep" aria-hidden="true"></span>
+                <button id="paste" type="button">
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm72,184H56V48H82.75A47.93,47.93,0,0,0,80,64v8a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V64a47.93,47.93,0,0,0-2.75-16H200Z"/></svg>
+                  Paste
+                </button>
+                <button id="import" type="button">
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></svg>
+                  Open
+                </button>
+                <input id="file" type="file" accept=".txt,text/plain" hidden>
+                <button id="sample" type="button">
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg>
+                  Sample
+                </button>
+                <button id="open-find" type="button">
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+                  Find
+                </button>
+                <button id="clear" type="button">
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></svg>
+                  Clear
+                </button>
+                <button id="fullscreen" class="toolbar-right" type="button">
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V88a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H168a8,8,0,0,1,0-16h40A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H88a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32Z"/></svg>
+                  Expand
+                </button>
+              </div>
+
+              <label class="sr-only" for="editor">Text to edit</label>
+              <div class="editor-wrap" id="editor-wrap">
+                <textarea id="editor" spellcheck="false" placeholder="Paste something messy here…&#10;&#10;Select a passage to transform only that part, or leave unselected to transform everything." aria-describedby="scope-note"></textarea>
+              </div>
+
+              <div class="editor-footer">
+                <div class="counts" id="counts"></div>
+                <span id="scope-note" class="scope-note">Editing all text</span>
+              </div>
+            </div>
+
+            <div id="status" role="status" aria-live="polite">Your text stays in this browser. No uploads.</div>
+
+            <div class="panels">
+              <details class="panel" id="find-panel">
+                <summary>
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+                  <span>Find &amp; replace</span>
+                  <span id="matches"></span>
+                </summary>
+                <div class="panel-body">
+                  <div class="find-grid">
+                    <label>Find<input id="find" placeholder="Search text…"></label>
+                    <label>Replace with<input id="replace" placeholder="Replacement…"></label>
+                  </div>
+                  <div class="row">
+                    <label class="check-row"><input type="checkbox" id="match-case"> Match case</label>
+                    <label class="check-row"><input type="checkbox" id="whole-word"> Whole word</label>
+                    <label class="check-row"><input type="checkbox" id="regex"> Regex</label>
+                  </div>
+                  <div class="row">
+                    <button id="previous" class="btn-outline" type="button">Previous</button>
+                    <button id="next" class="btn-outline" type="button">Next match</button>
+                    <button id="replace-one" class="btn-outline" type="button">Replace match</button>
+                    <button id="replace-all" class="btn-accent" type="button">Replace all</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="panel">
+                <summary>
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg>
+                  <span>Editor preferences</span>
+                </summary>
+                <div class="panel-body row">
+                  <label class="inline-field">Text size <select id="font-size"><option>14</option><option>16</option><option selected>18</option><option>20</option><option>24</option></select></label>
+                  <label class="check-row"><input type="checkbox" id="wrap" checked> Word wrap</label>
+                  <label class="check-row"><input type="checkbox" id="spell"> Spellcheck</label>
+                  <label class="check-row"><input type="checkbox" id="autosave"> Save draft locally</label>
+                  <button id="forget" class="btn-outline" type="button">Delete draft</button>
+                </div>
+              </details>
+
+              <details class="panel" id="inspect">
+                <summary>
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
+                  <span>Text insights &amp; invisible characters</span>
+                </summary>
+                <div class="panel-body">
+                  <pre id="insights"></pre>
+                  <label class="check-row"><input type="checkbox" id="show-invisible"> Show invisible characters below</label>
+                  <pre id="invisible"></pre>
+                </div>
+              </details>
+
+              <details class="panel" id="compare">
+                <summary>
+                  <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M237.66,178.34a8,8,0,0,1,0,11.32l-24,24A8,8,0,0,1,200,208V192H172.34a24,24,0,0,1-19.68-10.22L128,146.51l-24.66,35.27A24,24,0,0,1,83.66,192H32a8,8,0,0,1,0-16H83.66a8,8,0,0,0,6.56-3.41L118.23,128,90.22,87.41A8,8,0,0,0,83.66,80H32a8,8,0,0,1,0-16H83.66a24,24,0,0,1,19.68,10.22L128,109.49l24.66-35.27A24,24,0,0,1,172.34,64H200V48a8,8,0,0,1,13.66-5.66l24,24a8,8,0,0,1,0,11.32l-24,24A8,8,0,0,1,200,96V80H172.34a8,8,0,0,0-6.56,3.41L137.77,128l28.01,40.59A8,8,0,0,0,172.34,176H200V160a8,8,0,0,1,13.66-5.66Z"/></svg>
+                  <span>Before &amp; after</span>
+                </summary>
+                <div class="panel-body comparison">
+                  <div><h3>Before last change</h3><pre id="before"></pre></div>
+                  <div><h3>Current text</h3><pre id="after"></pre></div>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="tool-dialog">
+    <h2 id="tool-dialog-title">Tool options</h2>
+    <p id="tool-dialog-description"></p>
+    <div class="settings">
+      <label>Indent size<select id="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></label>
+      <label>Separator<input id="separator" value=", " aria-describedby="separator-hint"></label>
+      <small id="separator-hint">Use \n for a line break or \t for a tab.</small>
+      <label>Prefix<input id="prefix" placeholder="e.g. • "></label>
+      <label>Suffix<input id="suffix" placeholder="e.g. ;"></label>
+      <label>Line filter<input id="filter" placeholder="Text to keep or remove"></label>
+      <label>Wrap width<input id="width" type="number" value="80" min="10" max="500"></label>
+      <label class="check-row"><input id="sensitive" type="checkbox"> Case-sensitive duplicates / filter</label>
+    </div>
+    <div class="row dialog-actions">
+      <button id="apply-tool" class="primary" type="button">Apply tool</button>
+      <button id="close-tool" class="btn-outline" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog">
+    <h2>Keyboard shortcuts &amp; tips</h2>
+    <p>Select text to transform only that passage. With no selection, tools apply to the whole document.</p>
+    <p>Click the bookmark icon beside any tool to save it to Pinned, or turn on recipe mode to chain multiple tools together.</p>
+    <div class="shortcut-list">
+      <div><kbd>/</kbd> or <kbd>Ctrl/⌘ K</kbd> <span>Search tools</span></div>
+      <div><kbd>Enter</kbd> (in search) <span>Run top matching tool</span></div>
+      <div><kbd>Ctrl/⌘ Z</kbd> <span>Undo</span></div>
+      <div><kbd>Ctrl/⌘ Shift Z</kbd> <span>Redo</span></div>
+      <div><kbd>Ctrl/⌘ F</kbd> <span>Find &amp; replace</span></div>
+      <div><kbd>Esc</kbd> <span>Exit expanded editor</span></div>
+    </div>
+    <form method="dialog"><button class="primary">Back to TextFix</button></form>
+  </dialog>
+
+  <script src="transforms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
