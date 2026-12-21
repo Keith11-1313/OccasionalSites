@@ -1227,6 +1227,7 @@
 
     let checklist = null;
     let progressAvailable = false;
+    let lastWatchedId = null;
 
     const FILTER_STORAGE_KEY = "mcuarchive.filters.v1";
     const HIDDEN_STORAGE_KEY = "mcuarchive.hidden.v1";
@@ -1492,6 +1493,10 @@
       try {
         setStatus("Saving…");
         item.done = done;
+        if (done) {
+          const parent = checklist.items.find(i => i.id === id || i.episodes?.some(ep => ep.id === id));
+          if (parent) lastWatchedId = parent.id;
+        }
         syncItem(id);
         updateOverallProgress();
 
@@ -1510,6 +1515,10 @@
 
         const result = await saveResponse.json();
         item.done = result.item.done;
+        if (item.done) {
+          const parent = checklist.items.find(i => i.id === id || i.episodes?.some(ep => ep.id === id));
+          if (parent) lastWatchedId = parent.id;
+        }
         syncItem(id);
         updateOverallProgress();
         if (checkbox) checkbox.disabled = false;
@@ -1810,15 +1819,24 @@
       });
     }
 
+    function isAvailableItem(item) {
+      return !item.done && !isUnreleased(item) && !hiddenIds.has(item.id) &&
+        (!item.episodes || item.episodes.some(episode => !episode.done && !isUnreleased(episode)));
+    }
+
     function updateNextPoster() {
       const frame = document.getElementById("nextPoster");
       const labelEl = document.getElementById("nextLabel");
-      const next = progressAvailable
-        ? checklist.items.find(item =>
-            !item.done && !isUnreleased(item) && !hiddenIds.has(item.id) &&
-            (!item.episodes || item.episodes.some(episode => !episode.done && !isUnreleased(episode)))
-          )
-        : checklist.items.find(item => !isUnreleased(item) && Number(item.phase) >= 1 && item.poster);
+      const ordered = SECTIONS.flatMap(sec => checklist.items.filter(sec.match).filter(matchesFilters));
+      let next = null;
+      if (progressAvailable) {
+        const anchorId = lastWatchedId || ordered.filter(item => item.done).at(-1)?.id;
+        const anchorIdx = anchorId ? ordered.findIndex(item => item.id === anchorId) : -1;
+        next = (anchorIdx >= 0 ? ordered.slice(anchorIdx + 1).find(isAvailableItem) : null) ||
+          ordered.find(isAvailableItem);
+      } else {
+        next = ordered.find(item => !isUnreleased(item) && item.poster);
+      }
       const label = !progressAvailable
         ? (next ? "Featured: " + next.title : "Saved progress unavailable")
         : next ? "Next to watch: " + next.title : "All available titles watched";

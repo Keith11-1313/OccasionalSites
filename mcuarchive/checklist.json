@@ -7901,27 +7901,6 @@
         "url": "https://www.rottentomatoes.com/m/avengers_doomsday",
         "checkedAt": "2026-12-21T06:25:12.898Z"
       }
-    },
-    {
-      "id": "p6-spiderman-s2",
-      "phase": 6,
-      "title": "Your Friendly Neighborhood Spider-Man, season 2",
-      "year": "January 13, 2027",
-      "kind": "series",
-      "universe": "Multiverse",
-      "category": "Spider-Man",
-      "upcoming": true
-    },
-    {
-      "id": "p6-08",
-      "phase": 6,
-      "title": "Avengers: Secret Wars",
-      "year": "December 17, 2027",
-      "poster": "https://cdn.marvel.com/content/1x/avengerssecretwars_lob_crd_02.jpg",
-      "kind": "movie",
-      "upcoming": true,
-      "universe": "Earth-616",
-      "category": "Mainline Saga"
     }
   ],
   "updatedAt": "2026-10-19"

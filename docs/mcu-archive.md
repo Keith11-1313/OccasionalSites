@@ -2,9 +2,9 @@
 
 ## Current catalog
 
-As updated on 21 December 2026, `mcuarchive/checklist.json` contains 143 titles across MCU Phases 1–6, The Defenders Saga, Marvel Television, and legacy/multiverse universes (Fox X-Men & Deadpool, X-Men: The Animated Series, Spider-Man Legacy & Sony-Verse, Fantastic Four Legacy, and Blade & Early Marvel). Two titles carry `upcoming` (*Your Friendly Neighborhood Spider-Man, season 2* and *Avengers: Secret Wars*).
+As updated on 21 December 2026, `mcuarchive/checklist.json` contains 141 released titles across MCU Phases 1–6, The Defenders Saga, Marvel Television, and legacy/multiverse universes (Fox X-Men & Deadpool, X-Men: The Animated Series, Spider-Man Legacy & Sony-Verse, Fantastic Four Legacy, and Blade & Early Marvel). Only already-released titles are included.
 
-Cards are grouped into Phase 1–6 and dedicated franchise/television sections while preserving release order within each section. Series expand into episode checkboxes; a season is complete only when every episode is watched. The hero selects the first unwatched available title when connected, or the first available Phase 1 featured poster when offline.
+Cards are grouped into Phase 1–6 and dedicated franchise/television sections while preserving release order within each section. Series expand into episode checkboxes; a season is complete only when every episode is watched. The hero selects the next unwatched available title after the most recently watched entry in section order (ignoring earlier skipped titles), or the first featured poster when offline.
 
 Filter selections (universe, series/arc, unwatched-only, show-hidden), hidden title IDs, and light/dark theme preference persist locally in `localStorage`.
 
