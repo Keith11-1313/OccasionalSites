@@ -36,19 +36,33 @@ export function createChecklistHandler({ catalog, initialProgress, getProgressSt
       }
 
       const store = getProgressStore(context);
-      const savedItems = await Promise.all(catalog.items.map(async item => {
-        const saved = await store.get(`progress/${item.id}`, { type: "json" });
-        if (saved !== null && typeof saved !== "boolean") throw new Error("INVALID_PROGRESS");
+      const keys = [];
+      for (const item of catalog.items) {
+        keys.push(`progress/${item.id}`);
+        if (item.episodes) {
+          for (const episode of item.episodes) keys.push(`progress/${episode.id}`);
+        }
+      }
+      const savedMap = new Map();
+      const pendingKeys = [...keys];
+      await Promise.all(Array.from({ length: 16 }, async () => {
+        for (let key; (key = pendingKeys.shift()); ) {
+          const val = await store.get(key, { type: "json" });
+          if (val !== null && typeof val !== "boolean") throw new Error("INVALID_PROGRESS");
+          savedMap.set(key, val);
+        }
+      }));
+
+      const savedItems = catalog.items.map(item => {
         // Missing entries inherit the recovered snapshot; explicit false must win.
-        const done = saved ?? initialProgress[item.id] ?? false;
+        const done = savedMap.get(`progress/${item.id}`) ?? initialProgress[item.id] ?? false;
         if (!item.episodes) return { ...item, done };
-        const savedEpisodes = await Promise.all(item.episodes.map(async episode => {
-          const episodeSaved = await store.get(`progress/${episode.id}`, { type: "json" });
-          if (episodeSaved !== null && typeof episodeSaved !== "boolean") throw new Error("INVALID_PROGRESS");
-          return { ...episode, done: episodeSaved ?? done };
+        const savedEpisodes = item.episodes.map(episode => ({
+          ...episode,
+          done: savedMap.get(`progress/${episode.id}`) ?? done
         }));
         return { ...item, episodes: savedEpisodes, done: savedEpisodes.every(episode => episode.done) };
-      }));
+      });
       return response(200, { ...catalog, items: savedItems });
     } catch (error) {
       console.error("[checklist]", error.name);
