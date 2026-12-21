@@ -2,9 +2,11 @@
 
 ## Current catalog
 
-As audited on 19 October 2026, `mcuarchive/checklist.json` contains 69 titles, including 26 series/seasons with 186 episodes. Two titles carry `upcoming`: Avengers: Doomsday and Avengers: Secret Wars. These counts describe stored data, not independently rechecked release announcements.
+As updated on 21 December 2026, `mcuarchive/checklist.json` contains 143 titles across MCU Phases 1–6, The Defenders Saga, Marvel Television, and legacy/multiverse universes (Fox X-Men & Deadpool, X-Men: The Animated Series, Spider-Man Legacy & Sony-Verse, Fantastic Four Legacy, and Blade & Early Marvel). Two titles carry `upcoming` (*Your Friendly Neighborhood Spider-Man, season 2* and *Avengers: Secret Wars*).
 
-Cards are grouped by phase and preserve catalog order within each phase. Series expand into episode checkboxes; a season is complete only when every episode is watched. Overall progress counts titles/seasons, not individual episodes, and includes upcoming titles in the denominator. The hero selects the first unwatched available title with an available unwatched episode where applicable.
+Cards are grouped into Phase 1–6 and dedicated franchise/television sections while preserving release order within each section. Series expand into episode checkboxes; a season is complete only when every episode is watched. The hero selects the first unwatched available title when connected, or the first available Phase 1 featured poster when offline.
+
+Filter selections (universe, series/arc, unwatched-only, show-hidden), hidden title IDs, and light/dark theme preference persist locally in `localStorage`.
 
 The recovered baseline contains 61 entries, 24 true. It is not current production progress. Keep stable title and episode IDs: changing an ID disconnects that entry from existing progress. Preserve the baseline for entries that have never been individually saved. A legacy completed season is inherited by its episodes until each episode is overridden.
 
@@ -28,26 +30,10 @@ Only existing IDs and real booleans are accepted. For a series, use an episode I
 
 Errors use `{ "ok": false, "error": "..." }`. The per-IP, per-method in-memory limit is 60 GETs or 30 PUTs per minute per warm handler instance; it is not a distributed limit. Frontend saves are optimistic and revert on failure. Failed loading falls back to the static catalog with disabled checkboxes and unavailable progress.
 
-## Editing and research
+## Editing and ratings
 
-Edit `mcuarchive/checklist.json` for metadata, stable IDs, phase, display dates, posters, optional flags and episodes. New IDs default to unchecked unless explicitly represented in the baseline. The historical research record is [catalog sources](mcu-catalog-sources.md); per-entry fields retain provenance even where card source links are omitted.
+Edit `mcuarchive/checklist.json` for metadata, stable IDs, phase, universe, category, display dates, posters and episodes. New IDs default to unchecked unless explicitly represented in the baseline. The historical research record is [catalog sources](mcu-catalog-sources.md); per-entry fields retain provenance even where card source links are omitted.
 
-Audience strips display Rotten Tomatoes All Audience liked and not-liked counts. Missing/unreleased data shows N/A. These are catalog snapshots, not visitor votes, critic scores or live totals.
+Card rating badges display Rotten Tomatoes Tomatometer (critics) and Popcornmeter (All Audience) percentages in `{logo}: {stat}` format. Missing or unreleased data shows `N/A`. These are catalog snapshots, not visitor votes or live totals.
 
-From the repository root:
-
-```powershell
-node scripts/refresh-audience-ratings.mjs
-```
-
-Review `.migration/audience-research.json`, including title and season identity, before applying:
-
-```powershell
-node scripts/refresh-audience-ratings.mjs --apply
-```
-
-`--missing` retries failed entries. The importer refuses incomplete or unverified snapshots. Run tests and rebuild after applying.
-
-`node scripts/research-episodes.mjs` fetches TVmaze names into `.migration/episode-research.json` without editing the catalog. `node scripts/research-release-dates.mjs` writes `.migration/release-dates.json` for year-only labels; create `.migration/` first if absent. Neither script automatically applies those results. Review matches manually. Series premiere dates use Season Info rather than the review module date. Source dates do not necessarily represent Philippine release dates.
-
-Normal builds do not contact research providers. Keep the TVmaze/CC BY-SA footer attribution when using episode data. `.migration/checklist-backup.json`, when present, is an ignored historical JSONStorage recovery copy; production no longer reads JSONStorage.
+Normal builds do not contact external providers. Keep the TVmaze/CC BY-SA footer attribution when using episode data. `.migration/checklist-backup.json`, when present, is an ignored historical JSONStorage recovery copy; production no longer reads JSONStorage.

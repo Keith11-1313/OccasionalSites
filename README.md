@@ -15,21 +15,12 @@ Use Node.js 22.12 or later and npm. From the repository root:
 
 ```powershell
 npm ci
-npm test
 npm run build
 ```
 
 The build recreates `dist/`. It discovers top-level folders containing `index.html`, copies their static assets, and generates `dist/sites.json`. Edit source folders, not generated files.
 
 For the complete local Netlify environment, run `npx netlify dev`. Local storage is separate from production. Static hosting alone can display the catalog and TextFix but cannot save MCU progress.
-
-An MCU-focused preview is also available after building:
-
-```powershell
-node scripts/preview-mcu.mjs
-```
-
-Open `http://127.0.0.1:8888/mcuarchive/`. This uses a separate local Blobs server and the shared checklist handler; it does not reproduce Netlify deployment routing or credentials. Stop it with Ctrl+C.
 
 ## Deployment
 

@@ -1,17 +1,14 @@
 # Verification
 
-## Automated checks
+## Build check
 
 Run from the repository root:
 
 ```powershell
-npm test
 npm run build
 ```
 
-The test command runs checklist, audience-parser and TextFix transformation suites. Checklist tests use the Netlify Blobs SDK and local server, including migration inheritance, individual writes, concurrent entries, restart persistence, episodes, validation, release restrictions, rate limits and failures. Audience tests distinguish All Audience counts from critics and Verified Audience and reject unavailable totals. TextFix tests cover transformations and representative tool inputs.
-
-These checks do not deploy, access production progress, validate external catalog facts, or prove browser layout and interaction. A build only generates static assets; Netlify must separately bundle/deploy the Function.
+A build generates static assets in `dist/`; run `npx netlify dev` to test Netlify Functions and Blobs locally.
 
 ## Manual acceptance
 
@@ -20,7 +17,8 @@ Use isolated local or preview data for writable checks. Production checkboxes ar
 | Area | Action and expected result |
 |---|---|
 | Landing | Open `/`; both site cards, counts and footer links load. Each card opens its own site. |
-| MCU loading | Open `/mcuarchive/`; phases, posters, progress and next-title hero appear. |
+| MCU loading | Open `/mcuarchive/`; Marvel Studios hero lockup, sections, posters, dual ratings and Next Up/Featured hero appear. |
+| MCU filters & theme | Toggle universe/series filters, hide/unhide a title, switch light/dark theme, and reload to confirm `localStorage` persistence. |
 | Shared progress | Toggle a movie and an episode; refresh/reopen and confirm persistence. Verify the phase and overall counts. |
 | Series | Expand a season; episode changes update its watched count and completion. |
 | Restrictions | Upcoming titles and future episodes are disabled; direct invalid API writes are rejected. |
@@ -35,6 +33,4 @@ Use isolated local or preview data for writable checks. Production checkboxes ar
 
 ## Audit boundary
 
-The 19 October 2026 documentation pass inspected the landing page, both site implementations, catalog and baseline counts, backend, build/research/preview scripts, configuration and test sources. See the accompanying change report for commands actually rerun. Production deployment, cross-browser acceptance and external-source freshness are not established by this documentation pass.
-
-Validation rerun for this documentation update: all 12 tests passed outside the sandbox with the local Blobs server reachable; `npm run build` and `git diff --check` passed. The initial sandboxed test run could not complete the Blobs integration scenario. No production or browser acceptance checks were performed.
+Updated 21 December 2026 to reflect the current `scripts/build-sites.js`-only build setup and expanded MCU Archive catalog and UI. Production deployment, cross-browser acceptance and external-source freshness are not established by this documentation pass.

@@ -7,8 +7,8 @@
 | `index.html` | Collection page, generated site cards, count and footer links |
 | `arcanearchive/index.html` | Arcane Archive: LoL Hextech Client UI, champion filter, Act triptychs |
 | `arcanearchive/checklist.json` | Arcane Season 1–2 episodes, Bridging the Rift, stills & champion IDs |
-| `mcuarchive/index.html` | MCU layout, loading, fallback, cards, episodes and optimistic saves |
-| `mcuarchive/checklist.json` | Authoritative catalog, episode metadata and audience snapshots |
+| `mcuarchive/index.html` | MCU layout, universe/series filters, hide-title, dark/light theme, ratings and optimistic saves |
+| `mcuarchive/checklist.json` | Authoritative catalog, universe/category tags, episode metadata and RT snapshots |
 | `textfix/index.html`, `style.css` | TextFix page structure and responsive styling |
 | `textfix/transforms.js` | Pure transformation registry |
 | `textfix/app.js` | Editor state and browser interactions |
@@ -17,7 +17,6 @@
 | `netlify/lib/checklist.mjs` | Shared API handler, validation and storage operations |
 | `netlify/data/initial-progress.json` | Recovered progress baseline |
 | `scripts/build-sites.js` | Static publishing and site discovery |
-| `scripts/*.test.*` | Automated checks |
 | `netlify.toml` | Deployment configuration and legacy redirects |
 
 ## Build and landing page
@@ -30,9 +29,9 @@ The landing page fetches `/sites.json` and uses it for cards, site counts and fo
 
 The browser requests `GET /.netlify/functions/mcu-checklist`. The Function combines bundled catalog metadata with strongly consistent Blobs values. Each title and episode has its own `progress/<id>` key. Absent values inherit the migration baseline, then default to false. An explicit saved false takes precedence.
 
-A checkbox sends only its ID and boolean state. Different entries write different keys; simultaneous writes to the same entry use the last successful write. Other browsers update on refresh, without live subscriptions. GET reads one key per title and episode: currently 255 reads per successful full checklist request.
+A checkbox sends only its ID and boolean state. Different entries write different keys; simultaneous writes to the same entry use the last successful write. Other browsers update on refresh, without live subscriptions. GET reads one key per title and episode in 16-way concurrent batches.
 
-The store is site-wide and survives deployments. Production uses `mcu-progress`; other deployment contexts use `mcu-progress-preview`. The standalone preview script instead uses `mcu-preview` in `.netlify/preview-blobs`.
+The store is site-wide and survives deployments. Production uses `mcu-progress`; other deployment contexts use `mcu-progress-preview`.
 
 ## Arcane data flow
 
