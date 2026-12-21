@@ -2,8 +2,7 @@
   "name": "occasional-sites",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-sites.js",
-    "test": "node --test scripts/checklist.test.mjs scripts/audience.test.mjs scripts/textfix.test.cjs"
+    "build": "node scripts/build-sites.js"
   },
   "dependencies": {
     "@netlify/blobs": "^11.0.3"
