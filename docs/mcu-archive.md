@@ -34,6 +34,6 @@ Errors use `{ "ok": false, "error": "..." }`. The per-IP, per-method in-memory l
 
 Edit `mcuarchive/checklist.json` for metadata, stable IDs, phase, universe, category, display dates, posters and episodes. New IDs default to unchecked unless explicitly represented in the baseline. The historical research record is [catalog sources](mcu-catalog-sources.md); per-entry fields retain provenance even where card source links are omitted.
 
-Card rating badges display Rotten Tomatoes Tomatometer (critics) and Popcornmeter (All Audience) percentages in `{logo}: {stat}` format. Missing or unreleased data shows `N/A`. These are catalog snapshots, not visitor votes or live totals.
+Card rating badges display Rotten Tomatoes Tomatometer (critics), Popcornmeter (All Audience), and IMDb scores in clickable `{logo}: {stat}` pills that open the source page in a new tab. Missing data shows `N/A`. These are catalog snapshots, not visitor votes or live totals.
 
 Normal builds do not contact external providers. Keep the TVmaze/CC BY-SA footer attribution when using episode data. `.migration/checklist-backup.json`, when present, is an ignored historical JSONStorage recovery copy; production no longer reads JSONStorage.

@@ -836,7 +836,7 @@
 
     .ratings-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 6px;
       margin: 8px 0 12px;
     }
@@ -851,9 +851,18 @@
       border-radius: 4px;
       background: var(--panel-alt);
       border: 1px solid var(--line-soft);
-      font: 750 13px/1 "Inter", sans-serif;
+      font: 750 12.5px/1 "Inter", sans-serif;
       white-space: nowrap;
       color: var(--ink);
+      text-decoration: none;
+      transition: border-color .14s ease, background .14s ease;
+    }
+
+    a.rating-pill:hover,
+    a.rating-pill:focus-visible {
+      border-color: var(--marvel-red);
+      background: rgba(184, 37, 42, .08);
+      outline: none;
     }
 
     .rating-pill.is-na {
@@ -864,6 +873,8 @@
     .rating-logo {
       width: 15px;
       height: 15px;
+      border-radius: 2px;
+      object-fit: contain;
       flex: 0 0 auto;
       display: inline-block;
     }
@@ -1236,7 +1247,7 @@
       <span>MCU ARCHIVE / SHARED CHECKLIST</span>
       <div class="footer-sources">
         <span>Episode data: <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA</a></span>
-        <span>Catalog &amp; posters: <a href="https://www.marvel.com/" target="_blank" rel="noopener noreferrer">Marvel</a> · Episode schedule: <a href="https://www.disneyplus.com/" target="_blank" rel="noopener noreferrer">Disney+</a> · Critics &amp; audience ratings: <a href="https://www.rottentomatoes.com/" target="_blank" rel="noopener noreferrer">Rotten Tomatoes</a></span>
+        <span>Catalog &amp; posters: <a href="https://www.marvel.com/" target="_blank" rel="noopener noreferrer">Marvel</a> · Episode schedule: <a href="https://www.disneyplus.com/" target="_blank" rel="noopener noreferrer">Disney+</a> · Ratings: <a href="https://www.rottentomatoes.com/" target="_blank" rel="noopener noreferrer">Rotten Tomatoes</a> &amp; <a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a></span>
       </div>
     </footer>
   </div>
@@ -1775,14 +1786,22 @@
       return progressAvailable ? item.episodes.filter(episode => episode.done).length + " / " + item.episodes.length + " episodes watched" : "Episodes · progress unavailable";
     }
 
-    function createTomatoSvg(fresh) {
-      const fill = fresh ? "#fa320a" : "#62b132";
-      return `<svg class="rating-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-1.5-2-4-2.5-5-1.5 1.5.5 2.5 1.5 3 2.5-2.5.3-5.5 2-5.5 6.5 0 4.8 3.3 8 7.5 8s7.5-3.2 7.5-8c0-4.5-3-6.2-5.5-6.5.5-1 1.5-2 3-2.5-1-1-3.5-.5-5 1.5Z" fill="${fill}"/><path d="M9.5 6.2c.8-.5 1.7-.7 2.5-.7s1.7.2 2.5.7c-.6.6-1.5.9-2.5.9s-1.9-.3-2.5-.9Z" fill="#15803d"/></svg>`;
+    function createFaviconImg(src, alt) {
+      return `<img class="rating-logo" src="${src}" alt="${alt}" width="15" height="15">`;
     }
 
-    function createPopcornSvg(positive) {
-      const bucket = positive ? "#ec1d24" : "#64748b";
-      return `<svg class="rating-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6.5" r="2.6" fill="#facc15"/><circle cx="15" cy="6.5" r="2.6" fill="#eab308"/><circle cx="12" cy="5.2" r="2.8" fill="#fde047"/><path d="M6.5 9h11l-1.5 11.5a1 1 0 0 1-1 .8H9a1 1 0 0 1-1-.8L6.5 9Z" fill="${bucket}"/><path d="M10 9h1.5v12.3H10V9Zm3 0h1.5v12.3H13V9Z" fill="#ffffff" opacity=".9"/></svg>`;
+    function createRatingPill(logoHtml, text, title, url, isNa) {
+      const el = document.createElement(url ? "a" : "span");
+      el.className = "rating-pill" + (isNa ? " is-na" : "");
+      if (url) {
+        el.href = url;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      }
+      el.innerHTML = `${logoHtml}<span class="rating-sep">:</span> <span>${text}</span>`;
+      el.title = title;
+      el.setAttribute("aria-label", title);
+      return el;
     }
 
     function createRatingsRow(item) {
@@ -1791,22 +1810,27 @@
 
       const criticsPct = Number.isFinite(item.critics?.percent) ? item.critics.percent : null;
       const audiencePct = Number.isFinite(item.audience?.percent) ? item.audience.percent : null;
+      const imdbRating = Number.isFinite(item.imdb?.rating) ? item.imdb.rating.toFixed(1) : null;
 
-      const criticsPill = document.createElement("span");
-      criticsPill.className = "rating-pill" + (criticsPct === null ? " is-na" : "");
-      criticsPill.innerHTML = `${createTomatoSvg(criticsPct === null || criticsPct >= 60)}<span class="rating-sep">:</span> <span>${criticsPct !== null ? criticsPct + "%" : "N/A"}</span>`;
-      const criticsCount = Number.isSafeInteger(item.critics?.ratingCount) ? ` · ${item.critics.ratingCount} reviews` : "";
-      criticsPill.title = criticsPct !== null ? `Tomatometer (Critics): ${criticsPct}%${criticsCount}` : "Tomatometer (Critics): N/A";
-      criticsPill.setAttribute("aria-label", criticsPill.title);
+      let rtText = "N/A";
+      if (criticsPct !== null && audiencePct !== null) {
+        rtText = `${criticsPct}% / ${audiencePct}%`;
+      } else if (criticsPct !== null) {
+        rtText = `${criticsPct}%`;
+      } else if (audiencePct !== null) {
+        rtText = `${audiencePct}%`;
+      }
+      const rtTitle = `Rotten Tomatoes — Critics: ${criticsPct !== null ? criticsPct + "%" : "N/A"} · Audience: ${audiencePct !== null ? audiencePct + "%" : "N/A"}`;
+      const rtUrl = item.audience?.url || item.critics?.url || null;
 
-      const audiencePill = document.createElement("span");
-      audiencePill.className = "rating-pill" + (audiencePct === null ? " is-na" : "");
-      audiencePill.innerHTML = `${createPopcornSvg(audiencePct === null || audiencePct >= 60)}<span class="rating-sep">:</span> <span>${audiencePct !== null ? audiencePct + "%" : "N/A"}</span>`;
-      const band = item.audience?.bandedRatingCount ? ` · ${item.audience.bandedRatingCount}` : "";
-      audiencePill.title = audiencePct !== null ? `Popcornmeter (Audience): ${audiencePct}%${band}` : "Popcornmeter (Audience): N/A";
-      audiencePill.setAttribute("aria-label", audiencePill.title);
+      const votes = Number.isSafeInteger(item.imdb?.votes) ? ` · ${item.imdb.votes.toLocaleString()} votes` : "";
+      const imdbTitle = imdbRating !== null ? `IMDb: ${imdbRating}/10${votes}` : "IMDb: N/A";
+      const imdbUrl = item.imdb?.url || null;
 
-      row.append(criticsPill, audiencePill);
+      row.append(
+        createRatingPill(createFaviconImg("rt-favicon.png", "Rotten Tomatoes"), rtText, rtTitle, rtUrl, rtText === "N/A"),
+        createRatingPill(createFaviconImg("imdb-favicon.jpg", "IMDb"), imdbRating !== null ? imdbRating : "N/A", imdbTitle, imdbUrl, imdbRating === null)
+      );
       return row;
     }
 
