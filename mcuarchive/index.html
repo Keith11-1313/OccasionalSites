@@ -1820,7 +1820,7 @@
       } else if (audiencePct !== null) {
         rtText = `${audiencePct}%`;
       }
-      const rtTitle = `Rotten Tomatoes — Critics: ${criticsPct !== null ? criticsPct + "%" : "N/A"} · Audience: ${audiencePct !== null ? audiencePct + "%" : "N/A"}`;
+      const rtTitle = `Rotten Tomatoes: Critics ${criticsPct !== null ? criticsPct + "%" : "N/A"} · Audience ${audiencePct !== null ? audiencePct + "%" : "N/A"}`;
       const rtUrl = item.audience?.url || item.critics?.url || null;
 
       const votes = Number.isSafeInteger(item.imdb?.votes) ? ` · ${item.imdb.votes.toLocaleString()} votes` : "";
