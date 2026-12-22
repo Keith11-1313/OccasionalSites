@@ -133,25 +133,32 @@
       top: 10px;
       z-index: 50;
       display: flex;
+      align-items: center;
       justify-content: center;
+      gap: 10px;
       margin-bottom: 14px;
       pointer-events: none;
     }
 
     .nav {
       pointer-events: auto;
-      width: min(820px, 100%);
+      position: relative;
+      width: min(760px, 100%);
       min-height: 58px;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 8px 7px 14px;
-      background: rgba(22, 24, 31, .94);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, .12);
+      padding: 7px 10px 7px 14px;
+      background: rgba(255, 255, 255, .94);
+      color: var(--ink);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+      box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
+    }
+
+    :root[data-theme="dark"] .nav {
+      background: rgba(23, 26, 34, .94);
     }
 
     .brand {
@@ -166,16 +173,14 @@
       letter-spacing: .04em;
       line-height: 1;
       text-transform: uppercase;
-      filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .65)) drop-shadow(0 4px 10px rgba(0, 0, 0, .45));
     }
 
     .brand-badge {
       display: inline-flex;
       align-items: center;
       padding: 3px 8px;
-      background: linear-gradient(180deg, #ffffff 0%, #e5e8ef 65%, #cfd4df 100%);
-      color: #000;
-      mix-blend-mode: screen;
+      background: var(--marvel-red);
+      color: #fff;
       letter-spacing: .03em;
     }
 
@@ -183,22 +188,38 @@
       display: inline-flex;
       align-items: center;
       padding: 1px 1px;
+      color: var(--ink);
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    :root[data-theme="dark"] .brand {
+      filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .65)) drop-shadow(0 4px 10px rgba(0, 0, 0, .45));
+    }
+
+    :root[data-theme="dark"] .brand-badge {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e8ef 65%, #cfd4df 100%);
+      color: #000;
+      mix-blend-mode: screen;
+    }
+
+    :root[data-theme="dark"] .brand-sub {
       color: #f3f4f6;
-      border-top: 2px solid #f3f4f6;
-      border-bottom: 2px solid #f3f4f6;
+      border-top-color: #f3f4f6;
+      border-bottom-color: #f3f4f6;
       text-shadow: 0 1px 0 rgba(0, 0, 0, .55);
     }
 
-    .nav-link,
-    .nav-button {
-      min-height: 40px;
+    .nav-link {
+      min-height: 38px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 14px;
+      gap: 6px;
+      padding: 0 12px;
       border: 0;
       border-radius: var(--radius);
-      color: #f3f4f6;
+      color: var(--ink);
       background: transparent;
       text-decoration: none;
       font: 750 12.5px/1 "Inter", sans-serif;
@@ -209,40 +230,83 @@
 
     .nav-link:hover,
     .nav-link:focus-visible {
-      color: var(--gold);
+      color: var(--marvel-red);
       outline: none;
     }
 
-    .nav-button {
-      color: #fff;
-      background: var(--marvel-red);
-      border: 1px solid #ff4d53;
+    .nav-icon {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
     }
 
-    .nav-button:hover,
-    .nav-button:focus-visible {
-      background: var(--marvel-red-dark);
-      outline: 3px solid rgba(236, 29, 36, .35);
-      outline-offset: 2px;
+    .theme-switch {
+      pointer-events: auto;
+      flex: 0 0 auto;
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px;
+      gap: 3px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .94);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
     }
 
-    /* ---------- hero (Marvel Studios + Comic Masthead) ---------- */
+    :root[data-theme="dark"] .theme-switch {
+      background: rgba(23, 26, 34, .94);
+    }
+
+    .theme-opt {
+      width: 34px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .theme-opt:hover,
+    .theme-opt:focus-visible {
+      color: var(--ink);
+      outline: none;
+    }
+
+    .theme-opt.is-active {
+      background: var(--panel-alt);
+      color: var(--marvel-red);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+    }
+
+    .switch-icon {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+    }
+
+    /* ---------- hero (Matches Card Theme) ---------- */
 
     .hero {
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(215px, 270px);
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 32px;
-      padding: 40px 44px;
+      gap: clamp(24px, 5vw, 72px);
+      padding: clamp(28px, 4vw, 44px) clamp(24px, 5vw, 64px);
       overflow: hidden;
       isolation: isolate;
-      color: #fff;
+      color: var(--ink);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      background:
-        linear-gradient(125deg, #171920 0%, #13151b 55%, #241215 100%);
-      box-shadow: var(--shadow-hover);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
     }
 
     .hero::before {
@@ -251,28 +315,18 @@
       z-index: -1;
       inset: 0;
       background:
-        radial-gradient(circle at 82% 24%, rgba(184, 37, 42, .22), transparent 48%),
-        repeating-linear-gradient(
-          -32deg,
-          transparent 0 28px,
-          rgba(255, 255, 255, .02) 28px 29px
-        );
+        radial-gradient(circle at 82% 24%, rgba(184, 37, 42, .07), transparent 48%);
+    }
+
+    :root[data-theme="dark"] .hero::before {
+      background:
+        radial-gradient(circle at 82% 24%, rgba(184, 37, 42, .2), transparent 48%);
     }
 
     .hero-copy {
       position: relative;
       z-index: 2;
-    }
-
-    .hero-kicker {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 4px 10px;
-      background: var(--marvel-red);
-      color: #fff;
-      font: 800 11px/1.2 "Inter", sans-serif;
-      letter-spacing: .09em;
-      text-transform: uppercase;
+      justify-self: start;
     }
 
     .hero h1 {
@@ -282,12 +336,11 @@
       align-items: center;
       gap: clamp(8px, 1vw, 12px);
       font-family: "Oswald", sans-serif;
-      font-size: clamp(48px, 7.2vw, 96px);
+      font-size: clamp(52px, 7.6vw, 102px);
       line-height: 1;
       letter-spacing: .02em;
       text-transform: uppercase;
       font-weight: 700;
-      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .7)) drop-shadow(0 12px 24px rgba(0, 0, 0, .55));
     }
 
     .hero-mcu {
@@ -295,9 +348,8 @@
       align-items: center;
       justify-content: center;
       padding: clamp(6px, .8vw, 12px) clamp(18px, 2.2vw, 28px);
-      background: linear-gradient(180deg, #ffffff 0%, #e5e8ef 62%, #cfd4df 100%);
-      color: #000;
-      mix-blend-mode: screen;
+      background: var(--marvel-red);
+      color: #fff;
       letter-spacing: -.01em;
     }
 
@@ -305,18 +357,26 @@
       display: inline-flex;
       align-items: center;
       padding: clamp(3px, .4vw, 6px) 4px;
-      color: #f3f4f6;
-      border-top: clamp(3px, .45vw, 5px) solid #f3f4f6;
-      border-bottom: clamp(3px, .45vw, 5px) solid #cfd4df;
-      text-shadow: 0 2px 0 rgba(0, 0, 0, .65);
+      color: var(--ink);
+      border-top: clamp(3px, .45vw, 5px) solid var(--ink);
+      border-bottom: clamp(3px, .45vw, 5px) solid var(--ink);
     }
 
-    .hero p {
-      max-width: 560px;
-      margin: 18px 0 0;
-      color: #d1d5db;
-      font-size: clamp(15px, 1.35vw, 17px);
-      line-height: 1.65;
+    :root[data-theme="dark"] .hero h1 {
+      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .7)) drop-shadow(0 12px 24px rgba(0, 0, 0, .55));
+    }
+
+    :root[data-theme="dark"] .hero-mcu {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e8ef 62%, #cfd4df 100%);
+      color: #000;
+      mix-blend-mode: screen;
+    }
+
+    :root[data-theme="dark"] .hero-archive {
+      color: #f3f4f6;
+      border-top-color: #f3f4f6;
+      border-bottom-color: #cfd4df;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, .65);
     }
 
     .hero-spotlight {
@@ -324,29 +384,75 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
     }
 
     .spotlight-label {
-      align-self: center;
       padding: 3px 10px;
       border-radius: 4px;
-      background: rgba(207, 160, 74, .18);
-      color: #e7c67e;
-      border: 1px solid rgba(207, 160, 74, .38);
+      background: var(--panel-alt);
+      color: var(--muted);
+      border: 1px solid var(--line);
       font: 750 11px/1.2 "Inter", sans-serif;
       letter-spacing: .07em;
       text-transform: uppercase;
     }
 
+    .poster-deck {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
     .hero-paper {
-      width: 100%;
+      position: relative;
+      width: clamp(160px, 16vw, 210px);
       aspect-ratio: 2 / 3;
-      padding: 7px;
-      border-radius: 8px;
-      background: var(--panel);
-      border: 1px solid rgba(255, 255, 255, .14);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, .4);
+      padding: 5px;
+      border-radius: var(--radius);
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-hover);
+      z-index: 3;
+    }
+
+    .poster-deck-side {
+      width: clamp(118px, 12vw, 154px);
+      aspect-ratio: 2 / 3;
+      padding: 4px;
+      border-radius: var(--radius);
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      opacity: .72;
+      transition: opacity .15s ease, transform .15s ease;
+    }
+
+    .poster-deck-side:hover {
+      opacity: 1;
+      z-index: 4;
+    }
+
+    .poster-deck-left {
+      margin-right: -34px;
+      transform: rotate(-4deg) translateY(-6px);
+      z-index: 1;
+    }
+
+    .poster-deck-right {
+      margin-left: -34px;
+      transform: rotate(4deg) translateY(-6px);
+      z-index: 2;
+    }
+
+    .poster-deck-side img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 3px;
     }
 
     .blueprint {
@@ -429,76 +535,207 @@
 
     /* ---------- filters ---------- */
 
-    .filters {
-      margin-top: 18px;
-      padding: 16px 18px;
+    .filter-dropdown-wrap {
+      position: relative;
+    }
+
+    .filter-trigger {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--ink);
+      font: 750 12.5px/1 "Inter", sans-serif;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .filter-trigger:hover,
+    .filter-trigger:focus-visible,
+    .filter-trigger[aria-expanded="true"] {
+      color: var(--marvel-red);
+      outline: none;
+    }
+
+    .filter-badge {
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: var(--marvel-red);
+      color: #fff;
+      font: 800 10.5px/1 "Inter", sans-serif;
+    }
+
+    .filter-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 210px;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      z-index: 60;
+      overflow: visible;
+    }
+
+    .filter-popover[hidden] {
+      display: none;
+    }
+
+    .filter-menu {
+      padding: 6px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .filter-cat-wrap {
+      position: relative;
+    }
+
+    .filter-cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font: 650 13px/1.2 "Inter", sans-serif;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .filter-cat-btn:hover,
+    .filter-cat-btn:focus-visible,
+    .filter-cat-wrap.is-open > .filter-cat-btn {
+      background: var(--panel-alt);
+      color: var(--marvel-red);
+      outline: none;
+    }
+
+    .filter-cat-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .filter-submenu {
+      position: absolute;
+      top: -6px;
+      left: calc(100% + 6px);
+      width: 230px;
+      max-height: min(62vh, 360px);
+      overflow-y: auto;
+      padding: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      display: none;
+      gap: 2px;
+      z-index: 65;
+    }
+
+    .filter-cat-wrap.is-open > .filter-submenu {
+      display: grid;
+    }
+
+    .filter-pop-foot {
+      padding: 6px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .filter-clear-btn {
+      width: 100%;
+      min-height: 32px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font: 700 12px/1 "Inter", sans-serif;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .filter-clear-btn:hover,
+    .filter-clear-btn:focus-visible {
+      background: var(--panel-alt);
+      color: var(--marvel-red);
+      outline: none;
+    }
+
+    .filter-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 34px;
+      padding: 5px 10px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font: 600 12.5px/1.2 "Inter", sans-serif;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .filter-check-item:hover,
+    .filter-check-item:focus-visible {
+      background: var(--panel-alt);
+      outline: none;
+    }
+
+    .filter-check-item.is-selected {
+      color: var(--marvel-red);
+      font-weight: 700;
+    }
+
+    .filter-check-mark {
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--marvel-red);
+      flex: 0 0 auto;
+    }
+
+    .phase-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--panel);
       box-shadow: var(--shadow);
-      display: grid;
-      gap: 12px;
-    }
-
-    .filter-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .filter-label {
-      min-width: 92px;
-      color: var(--ink);
-      font: 850 11px/1.2 "Inter", sans-serif;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-
-    .filter-pill {
-      min-height: 32px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 11px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: var(--panel-alt);
-      color: var(--ink);
-      font: 650 12px/1 "Inter", sans-serif;
-      cursor: pointer;
-      transition: background .12s ease, color .12s ease, border-color .12s ease;
-    }
-
-    .filter-pill:hover,
-    .filter-pill:focus-visible {
-      background: rgba(184, 37, 42, .08);
-      border-color: rgba(184, 37, 42, .45);
-      color: var(--marvel-red-dark);
-      outline: none;
-    }
-
-    .filter-pill.is-active {
-      background: var(--marvel-red);
-      color: #fff;
-      border-color: var(--marvel-red-dark);
-      font-weight: 750;
-    }
-
-    .filter-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line-soft);
+      gap: 8px;
     }
 
-    .filter-toggles {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+    .phase-bar-label {
+      color: var(--muted);
+      font: 800 11px/1 "Inter", sans-serif;
+      letter-spacing: .06em;
+      text-transform: uppercase;
     }
 
     .phase-jumps {
@@ -994,8 +1231,21 @@
 
     @media (max-width: 900px) {
       .hero {
-        grid-template-columns: 1fr minmax(175px, 210px);
-        padding: 30px 26px;
+        grid-template-columns: 1fr auto;
+        padding: 28px 24px;
+        gap: 24px;
+      }
+
+      .poster-deck-side {
+        width: 105px;
+      }
+
+      .poster-deck-left {
+        margin-right: -28px;
+      }
+
+      .poster-deck-right {
+        margin-left: -28px;
       }
 
       .stats {
@@ -1023,10 +1273,13 @@
 
       .nav-shell {
         top: 6px;
+        gap: 6px;
         margin-bottom: 10px;
       }
 
       .nav {
+        min-width: 0;
+        flex: 1 1 auto;
         min-height: 50px;
         gap: 4px;
         padding: 6px 6px 6px 10px;
@@ -1041,16 +1294,48 @@
         padding: 2px 6px;
       }
 
-      .nav-link,
-      .nav-button {
-        min-height: 38px;
+      .nav-link span {
+        display: none;
+      }
+
+      .nav-link {
+        min-height: 34px;
+        padding: 0 8px;
+      }
+
+      .filter-trigger {
+        min-height: 34px;
         padding: 0 9px;
         font-size: 11.5px;
       }
 
-      .nav-button {
-        min-width: 0;
-        padding: 0 11px;
+      .filter-popover {
+        position: fixed;
+        top: 62px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+        max-height: calc(100vh - 76px);
+        overflow-y: auto;
+      }
+
+      .filter-submenu {
+        position: static;
+        width: 100%;
+        max-height: 220px;
+        margin: 4px 0 6px;
+        box-shadow: none;
+        background: var(--panel-alt);
+      }
+
+      .theme-switch {
+        min-height: 50px;
+        padding: 4px;
+      }
+
+      .theme-opt {
+        width: 28px;
+        height: 38px;
       }
 
       .hero {
@@ -1061,13 +1346,34 @@
       }
 
       .hero-copy {
+        justify-self: center;
         display: flex;
         justify-content: center;
       }
 
       .hero-spotlight {
-        width: min(210px, 62vw);
+        width: 100%;
         margin: 0 auto;
+      }
+
+      .poster-deck {
+        width: 100%;
+      }
+
+      .hero-paper {
+        width: 156px;
+      }
+
+      .poster-deck-side {
+        width: 108px;
+      }
+
+      .poster-deck-left {
+        margin-right: -32px;
+      }
+
+      .poster-deck-right {
+        margin-left: -32px;
       }
 
       .filters {
@@ -1194,10 +1500,63 @@
     <div class="nav-shell">
       <nav class="nav" aria-label="Main navigation">
         <div class="brand"><span class="brand-badge">MCU</span><span class="brand-sub">Archive</span></div>
-        <a class="nav-link" href="/">Home</a>
-        <button class="nav-link" type="button" id="themeToggle" aria-pressed="false">Dark</button>
-        <button class="nav-button" type="button" onclick="loadChecklist()">Refresh</button>
+        <div class="filter-dropdown-wrap" id="filterDropdownWrap">
+          <button class="filter-trigger" type="button" id="filterTrigger" aria-expanded="false" aria-controls="filterPopover">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span>Filter</span>
+            <span class="filter-badge" id="filterBadge" hidden>0</span>
+          </button>
+          <div class="filter-popover" id="filterPopover" hidden>
+            <div class="filter-menu">
+              <div class="filter-cat-wrap" data-cat="options">
+                <button type="button" class="filter-cat-btn" aria-expanded="false">
+                  <span>Options</span>
+                  <span class="filter-cat-meta"><span id="optionsCount"></span><span>›</span></span>
+                </button>
+                <div class="filter-submenu" id="toggleFilters">
+                  <button type="button" class="filter-check-item" id="toggleUnwatched" aria-pressed="false">
+                    <span>Unwatched only</span>
+                    <span class="filter-check-mark" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="filter-check-item" id="toggleShowHidden" aria-pressed="false">
+                    <span id="showHiddenLabel">Show hidden (0)</span>
+                    <span class="filter-check-mark" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="filter-cat-wrap" data-cat="universe">
+                <button type="button" class="filter-cat-btn" aria-expanded="false">
+                  <span>Universe</span>
+                  <span class="filter-cat-meta"><span id="universeCount"></span><span>›</span></span>
+                </button>
+                <div class="filter-submenu" id="universeFilters"></div>
+              </div>
+              <div class="filter-cat-wrap" data-cat="category">
+                <button type="button" class="filter-cat-btn" aria-expanded="false">
+                  <span>Series / Arc</span>
+                  <span class="filter-cat-meta"><span id="categoryCount"></span><span>›</span></span>
+                </button>
+                <div class="filter-submenu" id="categoryFilters"></div>
+              </div>
+            </div>
+            <div class="filter-pop-foot">
+              <button type="button" class="filter-clear-btn" id="resetFilters">Clear filters</button>
+            </div>
+          </div>
+        </div>
+        <a class="nav-link" href="/" aria-label="Home" title="Home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>Home</span>
+        </a>
       </nav>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button class="theme-opt is-active" type="button" id="themeLight" aria-pressed="true" aria-label="Light theme" title="Light theme">
+          <svg class="switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+        <button class="theme-opt" type="button" id="themeDark" aria-pressed="false" aria-label="Dark theme" title="Dark theme">
+          <svg class="switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+        </button>
+      </div>
     </div>
 
     <section class="hero" id="top">
@@ -1207,38 +1566,22 @@
 
       <div class="hero-spotlight">
         <span class="spotlight-label" id="nextLabel">Next Up</span>
-        <div class="hero-paper">
-          <a class="blueprint" id="nextPoster" href="#checklist" aria-label="Loading next title">
-            Loading next title…
-          </a>
+        <div class="poster-deck">
+          <a class="poster-deck-side poster-deck-left" id="deckPrev" href="#checklist" aria-hidden="true" tabindex="-1"></a>
+          <div class="hero-paper">
+            <a class="blueprint" id="nextPoster" href="#checklist" aria-label="Loading next title">
+              Loading next title…
+            </a>
+          </div>
+          <a class="poster-deck-side poster-deck-right" id="deckNext" href="#checklist" aria-hidden="true" tabindex="-1"></a>
         </div>
       </div>
     </section>
 
-    <section class="filters is-collapsed" id="filtersSection" aria-label="Filter catalog">
-      <div class="filters-header">
-        <button type="button" class="filters-toggle-btn" id="mobileFiltersToggle" aria-expanded="false" aria-controls="filtersBody">
-          <span>Filters &amp; Phases</span>
-          <span id="mobileFiltersArrow">▾</span>
-        </button>
-      </div>
-      <div class="filters-body" id="filtersBody">
-        <div class="filter-group" id="universeFilters">
-          <span class="filter-label">Universe</span>
-        </div>
-        <div class="filter-group" id="categoryFilters">
-          <span class="filter-label">Series / Arc</span>
-        </div>
-        <div class="filter-footer">
-          <div class="filter-toggles">
-            <button type="button" class="filter-pill" id="toggleUnwatched" aria-pressed="false">Unwatched only</button>
-            <button type="button" class="filter-pill" id="toggleShowHidden" aria-pressed="false">Show hidden (0)</button>
-            <button type="button" class="filter-pill" id="resetFilters">Reset</button>
-          </div>
-          <div class="phase-jumps" id="phaseJumps" aria-label="Jump to section"></div>
-        </div>
-      </div>
-    </section>
+    <div class="phase-bar" aria-label="Jump to section">
+      <span class="phase-bar-label">Jump to</span>
+      <div class="phase-jumps" id="phaseJumps"></div>
+    </div>
 
     <div class="status" id="status" role="status" aria-live="polite">Not connected</div>
     <main id="checklist"></main>
@@ -1259,17 +1602,22 @@
     let progressAvailable = false;
     let lastWatchedId = null;
 
-    const FILTER_STORAGE_KEY = "mcuarchive.filters.v1";
+    const FILTER_STORAGE_KEY = "mcuarchive.filters.v2";
     const HIDDEN_STORAGE_KEY = "mcuarchive.hidden.v1";
     const THEME_STORAGE_KEY = "mcuarchive.theme.v1";
 
     function applyTheme(theme) {
       const isDark = theme === "dark";
       document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      const toggle = document.getElementById("themeToggle");
-      if (toggle) {
-        toggle.textContent = isDark ? "Light" : "Dark";
-        toggle.setAttribute("aria-pressed", String(isDark));
+      const lightBtn = document.getElementById("themeLight");
+      const darkBtn = document.getElementById("themeDark");
+      if (lightBtn) {
+        lightBtn.classList.toggle("is-active", !isDark);
+        lightBtn.setAttribute("aria-pressed", String(!isDark));
+      }
+      if (darkBtn) {
+        darkBtn.classList.toggle("is-active", isDark);
+        darkBtn.setAttribute("aria-pressed", String(isDark));
       }
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = isDark ? "#101217" : "#9e2024";
@@ -1281,13 +1629,14 @@
         saved = localStorage.getItem(THEME_STORAGE_KEY) || "light";
       } catch {}
       applyTheme(saved);
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      const setTheme = next => {
         applyTheme(next);
         try {
           localStorage.setItem(THEME_STORAGE_KEY, next);
         } catch {}
-      });
+      };
+      document.getElementById("themeLight").addEventListener("click", () => setTheme("light"));
+      document.getElementById("themeDark").addEventListener("click", () => setTheme("dark"));
     })();
 
     function loadSavedFilters() {
@@ -1325,15 +1674,14 @@
 
     const savedFilters = loadSavedFilters();
     const filterState = {
-      universe: typeof savedFilters.universe === "string" ? savedFilters.universe : "All",
-      category: typeof savedFilters.category === "string" ? savedFilters.category : "All",
+      universes: Array.isArray(savedFilters.universes) ? savedFilters.universes : [],
+      categories: Array.isArray(savedFilters.categories) ? savedFilters.categories : [],
       unwatchedOnly: Boolean(savedFilters.unwatchedOnly),
       showHidden: Boolean(savedFilters.showHidden)
     };
     const hiddenIds = loadHiddenIds();
 
     const UNIVERSE_ORDER = [
-      "All",
       "Earth-616",
       "Earth-10005",
       "Earth-96283",
@@ -1349,7 +1697,6 @@
     ];
 
     const CATEGORY_ORDER = [
-      "All",
       "Mainline Saga",
       "X-Men Series",
       "Deadpool",
@@ -1406,6 +1753,24 @@
       }
     }
 
+    const CHECK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    function buildCheckButton(label, selected, onClick) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-check-item" + (selected ? " is-selected" : "");
+      btn.setAttribute("aria-pressed", String(selected));
+      const text = document.createElement("span");
+      text.textContent = label;
+      const mark = document.createElement("span");
+      mark.className = "filter-check-mark";
+      mark.setAttribute("aria-hidden", "true");
+      if (selected) mark.innerHTML = CHECK_SVG;
+      btn.append(text, mark);
+      btn.addEventListener("click", onClick);
+      return btn;
+    }
+
     function renderFilters() {
       const universeContainer = document.getElementById("universeFilters");
       const categoryContainer = document.getElementById("categoryFilters");
@@ -1414,57 +1779,98 @@
       categoryContainer.querySelectorAll("button").forEach(btn => btn.remove());
 
       const availableUniverses = UNIVERSE_ORDER.filter(u =>
-        u === "All" || checklist.items.some(item => item.universe === u)
+        checklist.items.some(item => item.universe === u)
       );
       for (const universe of availableUniverses) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-pill" + (filterState.universe === universe ? " is-active" : "");
-        btn.textContent = universe === "All" ? "All Universes" : universe;
-        btn.addEventListener("click", () => {
-          filterState.universe = universe;
+        const selected = filterState.universes.includes(universe);
+        universeContainer.appendChild(buildCheckButton(universe, selected, () => {
+          filterState.universes = selected
+            ? filterState.universes.filter(u => u !== universe)
+            : [...filterState.universes, universe];
           saveFilters();
           renderFilters();
           renderChecklist();
-        });
-        universeContainer.appendChild(btn);
+        }));
       }
 
       const availableCategories = CATEGORY_ORDER.filter(c =>
-        c === "All" || checklist.items.some(item => item.category === c)
+        checklist.items.some(item => item.category === c)
       );
       for (const category of availableCategories) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-pill" + (filterState.category === category ? " is-active" : "");
-        btn.textContent = category === "All" ? "All Series" : category;
-        btn.addEventListener("click", () => {
-          filterState.category = category;
+        const selected = filterState.categories.includes(category);
+        categoryContainer.appendChild(buildCheckButton(category, selected, () => {
+          filterState.categories = selected
+            ? filterState.categories.filter(c => c !== category)
+            : [...filterState.categories, category];
           saveFilters();
           renderFilters();
           renderChecklist();
-        });
-        categoryContainer.appendChild(btn);
+        }));
       }
 
       const unwatchedBtn = document.getElementById("toggleUnwatched");
-      unwatchedBtn.classList.toggle("is-active", filterState.unwatchedOnly);
+      unwatchedBtn.classList.toggle("is-selected", filterState.unwatchedOnly);
       unwatchedBtn.setAttribute("aria-pressed", String(filterState.unwatchedOnly));
+      unwatchedBtn.querySelector(".filter-check-mark").innerHTML = filterState.unwatchedOnly ? CHECK_SVG : "";
 
       const showHiddenBtn = document.getElementById("toggleShowHidden");
-      showHiddenBtn.textContent = `Show hidden (${hiddenIds.size})`;
-      showHiddenBtn.classList.toggle("is-active", filterState.showHidden);
+      document.getElementById("showHiddenLabel").textContent = `Show hidden (${hiddenIds.size})`;
+      showHiddenBtn.classList.toggle("is-selected", filterState.showHidden);
       showHiddenBtn.setAttribute("aria-pressed", String(filterState.showHidden));
+      showHiddenBtn.querySelector(".filter-check-mark").innerHTML = filterState.showHidden ? CHECK_SVG : "";
+
+      const optCount = (filterState.unwatchedOnly ? 1 : 0) + (filterState.showHidden ? 1 : 0);
+      document.getElementById("optionsCount").textContent = optCount ? `(${optCount})` : "";
+      document.getElementById("universeCount").textContent = filterState.universes.length ? `(${filterState.universes.length})` : "";
+      document.getElementById("categoryCount").textContent = filterState.categories.length ? `(${filterState.categories.length})` : "";
+
+      const activeCount = filterState.universes.length + filterState.categories.length + optCount;
+      const badge = document.getElementById("filterBadge");
+      badge.textContent = String(activeCount);
+      badge.hidden = activeCount === 0;
     }
 
-    document.getElementById("mobileFiltersToggle").addEventListener("click", () => {
-      const section = document.getElementById("filtersSection");
-      const btn = document.getElementById("mobileFiltersToggle");
-      const arrow = document.getElementById("mobileFiltersArrow");
-      const collapsed = section.classList.toggle("is-collapsed");
-      btn.setAttribute("aria-expanded", String(!collapsed));
-      arrow.textContent = collapsed ? "▾" : "▴";
-    });
+    (function initFilterPopover() {
+      const trigger = document.getElementById("filterTrigger");
+      const popover = document.getElementById("filterPopover");
+      const wrap = document.getElementById("filterDropdownWrap");
+      const catWraps = [...popover.querySelectorAll(".filter-cat-wrap")];
+
+      const openCat = target => {
+        for (const cw of catWraps) {
+          const active = cw === target;
+          cw.classList.toggle("is-open", active);
+          cw.querySelector(".filter-cat-btn").setAttribute("aria-expanded", String(active));
+        }
+      };
+
+      const setOpen = open => {
+        popover.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+        if (!open) openCat(null);
+      };
+
+      for (const cw of catWraps) {
+        cw.addEventListener("mouseenter", () => {
+          if (window.matchMedia("(min-width: 621px)").matches) openCat(cw);
+        });
+        cw.querySelector(".filter-cat-btn").addEventListener("click", () => {
+          openCat(cw.classList.contains("is-open") ? null : cw);
+        });
+      }
+
+      trigger.addEventListener("click", event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      popover.addEventListener("click", event => event.stopPropagation());
+      document.addEventListener("click", event => {
+        if (!popover.hidden && !wrap.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !popover.hidden) setOpen(false);
+      });
+    })();
 
     document.getElementById("toggleUnwatched").addEventListener("click", () => {
       filterState.unwatchedOnly = !filterState.unwatchedOnly;
@@ -1481,8 +1887,8 @@
     });
 
     document.getElementById("resetFilters").addEventListener("click", () => {
-      filterState.universe = "All";
-      filterState.category = "All";
+      filterState.universes = [];
+      filterState.categories = [];
       filterState.unwatchedOnly = false;
       filterState.showHidden = false;
       saveFilters();
@@ -1492,8 +1898,8 @@
 
     function matchesFilters(item) {
       if (!filterState.showHidden && hiddenIds.has(item.id)) return false;
-      if (filterState.universe !== "All" && item.universe !== filterState.universe) return false;
-      if (filterState.category !== "All" && item.category !== filterState.category) return false;
+      if (filterState.universes.length && !filterState.universes.includes(item.universe)) return false;
+      if (filterState.categories.length && !filterState.categories.includes(item.category)) return false;
       if (filterState.unwatchedOnly && item.done) return false;
       return true;
     }
@@ -1884,6 +2290,26 @@
         ? (next ? "Featured: " + next.title : "Saved progress unavailable")
         : next ? "Next to watch: " + next.title : "All available titles watched";
       if (labelEl) labelEl.textContent = progressAvailable ? "Next Up" : "Featured";
+      const fillDeckSide = (el, item) => {
+        if (!el) return;
+        el.replaceChildren();
+        if (item?.poster) {
+          el.href = `#card-${item.id}`;
+          el.title = item.title;
+          el.style.display = "";
+          const img = document.createElement("img");
+          img.src = item.poster;
+          img.alt = "";
+          img.referrerPolicy = "no-referrer";
+          el.appendChild(img);
+        } else {
+          el.style.display = "none";
+        }
+      };
+      const nextIdx = next ? ordered.findIndex(i => i.id === next.id) : -1;
+      const deckItems = nextIdx >= 0 ? ordered.slice(nextIdx + 1).filter(i => i.poster) : [];
+      fillDeckSide(document.getElementById("deckPrev"), deckItems[0]);
+      fillDeckSide(document.getElementById("deckNext"), deckItems[1]);
       frame.setAttribute("aria-label", label);
       frame.title = label;
       frame.href = next ? `#card-${next.id}` : "#checklist";
